@@ -1,0 +1,70 @@
+{
+  "component_name": "LocationInput",
+  "requirements": [
+    {
+      "id": "FR-02",
+      "description": "The system shall accept location input as either city name or GPS coordinates (latitude/longitude)."
+    },
+    {
+      "id": "FR-07",
+      "description": "The system shall validate user inputs (API key format, location data) before making API calls."
+    },
+    {
+      "id": "UI-02",
+      "description": "The system shall provide input fields for city name or GPS coordinates."
+    }
+  ],
+  "design_contract": {
+    "description": "Validates city or coordinate input and produces LocationData.",
+    "preconditions": "mode must be a string whose trimmed lowercase value is either 'city' or 'coordinates'. For city mode, city_name must produce a non-empty trimmed value matching the pattern ^[A-Za-z\u00c0-\u00ff .'-]{1,100}$. For coordinates mode, both latitude and longitude must be provided and convertible to float; Coordinates validation requires latitude within -90.0..90.0 and longitude within -180.0..180.0.",
+    "postconditions": "Returns a LocationData object with mode=LocationMode.CITY, city_name set, coordinates=None for valid city input; or mode=LocationMode.COORDINATES, city_name=None, coordinates set to a validated Coordinates object for valid coordinate input. Validation must complete in under 15ms or a timeout validation error is raised.",
+    "error_handling": "Raises ValidationError with ValidationErrorInfo for unsupported mode using code LOCATION_MODE_CONFLICT; for invalid city names using code INVALID_CITY_NAME; for missing or non-numeric or out-of-range coordinates using code INVALID_COORDINATES; and for elapsed validation time >= 15ms using code LOCATION_VALIDATION_TIMEOUT. ValidationError is a custom Exception initialized as ValidationError(info: ValidationErrorInfo) and directly dereferences info.message, so info must not be None."
+  },
+  "methods_to_test": [
+    "build_location"
+  ],
+  "signatures": {
+    "build_location": {
+      "signature": "(self, mode: str, city_name: Optional[str] = None, latitude: Optional[float] = None, longitude: Optional[float] = None) -> LocationData",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "Coordinates": {
+      "fields": {
+        "latitude": "float",
+        "longitude": "float"
+      },
+      "rules": "Pydantic BaseModel with extra='forbid'; both fields required; latitude must be within -90.0..90.0 inclusive; longitude must be within -180.0..180.0 inclusive; keyword arguments only."
+    },
+    "LocationData": {
+      "fields": {
+        "mode": "LocationMode",
+        "city_name": "Optional[str]",
+        "coordinates": "Optional[Coordinates]"
+      },
+      "rules": "Pydantic BaseModel with extra='forbid'; keyword arguments only; model-level validation enforces exactly one active location source for the selected mode: if mode is CITY then city_name must be non-empty and coordinates must be None; if mode is COORDINATES then coordinates must be present and city_name must be None or empty string."
+    },
+    "LocationMode": {
+      "fields": {
+        "CITY": "city",
+        "COORDINATES": "coordinates"
+      },
+      "rules": "Enum subclass of str with supported values 'city' and 'coordinates'."
+    },
+    "ValidationErrorInfo": {
+      "fields": {
+        "code": "str",
+        "message": "str",
+        "details": "Optional[str]"
+      },
+      "rules": "Pydantic BaseModel with extra='forbid'; code and message required; details optional default None; keyword arguments only."
+    },
+    "ValidationError": {
+      "fields": {
+        "info": "ValidationErrorInfo"
+      },
+      "rules": "Custom Exception type initialized as ValidationError(info: ValidationErrorInfo); __init__ stores self.info and calls super().__init__(info.message); info must be a non-None ValidationErrorInfo instance."
+    }
+  }
+}

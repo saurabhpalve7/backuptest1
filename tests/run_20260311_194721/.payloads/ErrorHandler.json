@@ -1,0 +1,60 @@
+{
+  "component_name": "ErrorHandler",
+  "requirements": [
+    {
+      "id": "ER-01",
+      "description": "The system shall display an error message for invalid operations."
+    },
+    {
+      "id": "FR-05",
+      "description": "The system shall perform division between two numeric values and prevent division by zero."
+    }
+  ],
+  "design_contract": {
+    "description": "ErrorHandler maps CalculationResult input into deterministic user-facing ErrorMessage output for error conditions. It returns no message for a successful result, maps known error codes using the default error catalog, and falls back to a generic invalid operation message for unknown codes.",
+    "preconditions": "A CalculationResultType instance is provided from ArithmeticEngine. Error classification is relevant when status='ERROR' or error_code > 0.",
+    "postconditions": "For status='OK' with error_code=0, None is returned and the handler remains idle. For error results, an ErrorMessageType is returned with mapped or fallback message text, error code, and severity.",
+    "error_handling": "Successful results are ignored by returning None. Known error codes are resolved through DEFAULT_ERROR_CATALOG. Unknown codes are converted to message_text='Invalid operation', error_code=1999, severity='error'."
+  },
+  "methods_to_test": [
+    "build_error_message"
+  ],
+  "signatures": {
+    "build_error_message": {
+      "signature": "(self, calculation_result: CalculationResultType) -> ErrorMessageType | None",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "CalculationResultType": {
+      "fields": {
+        "result_value": "float",
+        "status": "CalculationStatus",
+        "error_code": "int"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra='forbid', frozen=True; result_value Field ge=-1_000_000_000_000_000_000.0 le=1_000_000_000_000_000_000.0 and must be finite; status must be CalculationStatus; error_code Field ge=0 le=9999; model rule: error_code must be 0 when status='OK' and must be > 0 when status='ERROR'"
+    },
+    "ErrorMessageType": {
+      "fields": {
+        "message_text": "str",
+        "error_code": "int",
+        "severity": "SeverityLevel"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra='forbid', frozen=True; message_text length 1..128; error_code Field ge=1000 le=9999; severity must be SeverityLevel"
+    },
+    "CalculationStatus": {
+      "fields": {
+        "OK": "str",
+        "ERROR": "str"
+      },
+      "rules": "Enum values: OK='OK', ERROR='ERROR'"
+    },
+    "SeverityLevel": {
+      "fields": {
+        "WARNING": "str",
+        "ERROR": "str"
+      },
+      "rules": "Enum values: WARNING='warning', ERROR='error'"
+    }
+  }
+}

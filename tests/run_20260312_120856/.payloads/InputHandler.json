@@ -1,0 +1,118 @@
+{
+  "component_name": "InputHandler",
+  "requirements": [
+    {
+      "id": "FR-01",
+      "description": "The system shall accept numeric input from the user."
+    },
+    {
+      "id": "UI-01",
+      "description": "The system shall provide a keypad for numeric and operator input."
+    }
+  ],
+  "design_contract": {
+    "description": "Manages keypad input for numeric and operator keypresses, validates input according to interface constraints, maintains operand-entry state, and emits a complete OperandPair when operand_a, operator_code, and operand_b are fully available.",
+    "preconditions": "Keypad is powered and enabled; for NumericKeyPress, InputHandler is in ReadyForInput or CollectingSecondOperand state per interface design, and calculator session is active; for OperatorKeyPress, at least one digit has been collected for operand_a; for OperandPair output, operand_a, operand_b, and operator_code are fully available.",
+    "postconditions": "Valid numeric digits are appended to the active operand buffer and internal operand value/context is updated; valid operator selection is stored and component transitions toward second-operand collection; when complete input is available, a complete calculation request OperandPair is transmitted/published to ArithmeticEngine preserving entry order, and buffers are cleared after acknowledged transmission/reset.",
+    "error_handling": "Reject null or invalid numeric payloads and unsupported operators; discard invalid digit input and raise invalid_input status, and on unsupported operator generate invalid operation status; suppress OperandPair output if operand conversion fails or input context is incomplete. In the implementation, invalid state/input sequencing raises StructuredValidationError with ValidationErrorInfo code INVALID_INPUT or INVALID_OPERATION."
+  },
+  "methods_to_test": [
+    "state",
+    "handle_numeric_keypress",
+    "handle_operator_keypress",
+    "build_operand_pair",
+    "reset",
+    "get_display_buffer",
+    "has_complete_input",
+    "selected_operator"
+  ],
+  "signatures": {
+    "state": {
+      "signature": "(self) -> InputHandlerState",
+      "is_property": true
+    },
+    "handle_numeric_keypress": {
+      "signature": "(self, payload: NumericKeyPressType) -> None",
+      "is_property": false
+    },
+    "handle_operator_keypress": {
+      "signature": "(self, payload: OperatorKeyPressType) -> None",
+      "is_property": false
+    },
+    "build_operand_pair": {
+      "signature": "(self) -> OperandPairType",
+      "is_property": false
+    },
+    "reset": {
+      "signature": "(self) -> None",
+      "is_property": false
+    },
+    "get_display_buffer": {
+      "signature": "(self) -> str",
+      "is_property": false
+    },
+    "has_complete_input": {
+      "signature": "(self) -> bool",
+      "is_property": false
+    },
+    "selected_operator": {
+      "signature": "(self) -> Optional[str]",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "NumericKeyPressType": {
+      "fields": {
+        "digit": "int",
+        "keypress_id": "str"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; digit must be 0..9 inclusive; keypress_id length must be exactly 1; keypress_id must be exactly one decimal digit and printable ASCII; digit shall equal numeric value of keypress_id"
+    },
+    "OperatorKeyPressType": {
+      "fields": {
+        "operator_code": "OperationCode"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; operator_code must be one of OperationCode.ADD('+'), SUBTRACT('-'), MULTIPLY('*'), DIVIDE('/')"
+    },
+    "OperandPairType": {
+      "fields": {
+        "operand_a": "float",
+        "operand_b": "float",
+        "operator_code": "OperationCode"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; operand_a and operand_b must be finite floats within -1000000000.0..1000000000.0; operator_code must be one of '+', '-', '*', '/'"
+    },
+    "InputHandlerState": {
+      "fields": {
+        "state_name": "str",
+        "operand_a_buffer": "str",
+        "operand_b_buffer": "str",
+        "operator_code": "Optional[OperationCode]"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; defaults are state_name='ReadyForInput', operand_a_buffer='', operand_b_buffer='', operator_code=None"
+    },
+    "ValidationErrorInfo": {
+      "fields": {
+        "code": "str",
+        "message": "str",
+        "details": "Optional[str]"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'"
+    },
+    "OperationCode": {
+      "fields": {
+        "ADD": "+'",
+        "SUBTRACT": "-'",
+        "MULTIPLY": "*'",
+        "DIVIDE": "/'"
+      },
+      "rules": "Enum values for operator selection and serialization"
+    },
+    "StructuredValidationError": {
+      "fields": {
+        "info": "ValidationErrorInfo"
+      },
+      "rules": "Custom exception initialized with ValidationErrorInfo; string form returns info.message"
+    }
+  }
+}

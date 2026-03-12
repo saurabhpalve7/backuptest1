@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/palve/Downloads/finaltesting/mlruns/902519751665140702/8da3d81aadaf418e8873d9f0f0b17357/artifacts
+end_time: 1773317953369
+entry_point_name: ''
+experiment_id: '902519751665140702'
+lifecycle_stage: active
+run_id: 8da3d81aadaf418e8873d9f0f0b17357
+run_name: design-agent-v2
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773317792692
+status: 3
+tags: []
+user_id: palve

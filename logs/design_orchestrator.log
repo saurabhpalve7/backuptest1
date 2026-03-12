@@ -1,0 +1,24 @@
+2026-03-12 10:59:47 - design-orchestrator - INFO - Design Orchestrator listening at http://localhost:7106/orchestrate-design
+2026-03-12 11:37:10 - design-orchestrator - INFO - Design Orchestrator listening at http://localhost:7106/orchestrate-design
+2026-03-12 11:42:56 - design-orchestrator - INFO - Design Orchestrator listening at http://localhost:7106/orchestrate-design
+2026-03-12 11:46:05 - design-orchestrator - INFO - Design Orchestrator listening at http://localhost:7106/orchestrate-design
+2026-03-12 11:59:16 - design-orchestrator - INFO - Design Orchestrator listening at http://localhost:7106/orchestrate-design
+2026-03-12 12:03:01 - design-orchestrator - INFO - === Starting Design Orchestration ===
+2026-03-12 12:03:01 - design-orchestrator - INFO - Input XML: basic_cal_1.xml
+2026-03-12 12:03:01 - design-orchestrator - INFO - [Step 1] Calling Design Agent at http://localhost:7118/design
+2026-03-12 12:04:38 - design-orchestrator - INFO - Design Agent returned path: uc3_a2a_pipeline/out/detailed_design_spec.json
+2026-03-12 12:04:38 - design-orchestrator - INFO - [Step 2] Triggering Validation on uc3_a2a_pipeline/out/detailed_design_spec.json
+2026-03-12 12:04:38 - design-orchestrator - INFO - Connecting to Validation Agent at http://localhost:7103/validate
+2026-03-12 12:04:38 - design-orchestrator - INFO - Sending design file path to Validation Agent: uc3_a2a_pipeline/out/detailed_design_spec.json
+2026-03-12 12:06:31 - design-orchestrator - INFO - Saved validated design to: uc3_a2a_pipeline/out/validated_detailed_design.json
+2026-03-12 12:06:31 - design-orchestrator - INFO - === Design Phase Complete ===
+2026-03-12 13:14:07 - design-orchestrator - INFO - Design Orchestrator listening at http://localhost:7106/orchestrate-design
+2026-03-12 13:16:31 - design-orchestrator - INFO - === Starting Design Orchestration ===
+2026-03-12 13:16:31 - design-orchestrator - INFO - Input XML: weather_dashboard.xml
+2026-03-12 13:16:31 - design-orchestrator - INFO - [Step 1] Calling Design Agent at http://localhost:7118/design
+2026-03-12 13:19:13 - design-orchestrator - INFO - Design Agent returned path: uc3_a2a_pipeline/out/detailed_design_spec.json
+2026-03-12 13:19:13 - design-orchestrator - INFO - [Step 2] Triggering Validation on uc3_a2a_pipeline/out/detailed_design_spec.json
+2026-03-12 13:19:13 - design-orchestrator - INFO - Connecting to Validation Agent at http://localhost:7103/validate
+2026-03-12 13:19:13 - design-orchestrator - INFO - Sending design file path to Validation Agent: uc3_a2a_pipeline/out/detailed_design_spec.json
+2026-03-12 13:22:06 - design-orchestrator - INFO - Saved validated design to: uc3_a2a_pipeline/out/validated_detailed_design.json
+2026-03-12 13:22:06 - design-orchestrator - INFO - === Design Phase Complete ===

@@ -1,0 +1,91 @@
+{
+  "component_name": "InputHandler",
+  "requirements": [
+    {
+      "id": "FR-01",
+      "description": "The system shall accept numeric input from the user."
+    },
+    {
+      "id": "FR-05",
+      "description": "The system shall perform division between two numeric values and prevent division by zero."
+    },
+    {
+      "id": "UI-01",
+      "description": "The system shall provide a keypad for numeric and operator input."
+    }
+  ],
+  "design_contract": {
+    "description": "Handles keypad input buffering and expression packaging.",
+    "preconditions": "Keypad subsystem initialized and input focus active for numeric input; operator entry requires operand_a_text to be non-empty; build_operand_pair requires operand_a_text, operand_b_text, and operator_symbol to all be present.",
+    "postconditions": "Validated digit is appended to operand_a_text when no operator is selected, otherwise appended to operand_b_text; validated operator_symbol is stored in the buffer; build_operand_pair returns a validated OperandPairType and sets status to ExpressionReady.",
+    "error_handling": "process_numeric_keypress validates NumericKeyPressType and on failure sets last_status to 'invalid_input: ...' and raises ValueError('Invalid numeric input'); process_operator_keypress rejects operator input before operand_a_text exists by setting last_status to 'invalid_operation: operator before operand_a' and raising ValueError, and for invalid operator data sets last_status to 'invalid_operation: ...' and raises ValueError('Invalid operator input'); build_operand_pair rejects partial expressions by setting last_status to 'parse_error: partial expression' and raising ValueError('Cannot emit partial expression'), and on conversion/model validation failure sets last_status to 'parse_error: ...' and raises ValueError('Failed to build operand pair')."
+  },
+  "methods_to_test": [
+    "buffer",
+    "last_status",
+    "reset",
+    "process_numeric_keypress",
+    "process_operator_keypress",
+    "build_operand_pair"
+  ],
+  "signatures": {
+    "buffer": {
+      "signature": "(self) -> OperandBufferType",
+      "is_property": true
+    },
+    "last_status": {
+      "signature": "(self) -> str",
+      "is_property": true
+    },
+    "reset": {
+      "signature": "(self) -> None",
+      "is_property": false
+    },
+    "process_numeric_keypress": {
+      "signature": "(self, key_label: str, press_duration_ms: int) -> OperandBufferType",
+      "is_property": false
+    },
+    "process_operator_keypress": {
+      "signature": "(self, operator_symbol: str, press_duration_ms: int) -> OperandBufferType",
+      "is_property": false
+    },
+    "build_operand_pair": {
+      "signature": "(self) -> OperandPairType",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "NumericKeyPressType": {
+      "fields": {
+        "key_label": "str",
+        "key_code": "int",
+        "press_duration_ms": "int"
+      },
+      "rules": "Pydantic BaseModel; keyword arguments; extra forbidden; frozen; key_label min_length=1 max_length=1 and must be one of '0'..'9'; key_code ge=48 le=57 and must equal ord(key_label); press_duration_ms ge=0 le=5000"
+    },
+    "OperatorKeyPressType": {
+      "fields": {
+        "operator_symbol": "str",
+        "key_code": "int",
+        "press_duration_ms": "int"
+      },
+      "rules": "Pydantic BaseModel; keyword arguments; extra forbidden; frozen; operator_symbol min_length=1 max_length=1 and must be one of ['+','-','*','/']; key_code ge=42 le=47 and must equal ord(operator_symbol); press_duration_ms ge=0 le=5000"
+    },
+    "OperandBufferType": {
+      "fields": {
+        "operand_a_text": "str",
+        "operand_b_text": "str",
+        "operator_symbol": "Literal['','+','-','*','/']"
+      },
+      "rules": "Pydantic BaseModel; keyword arguments; extra forbidden; operand_a_text default ''; operand_b_text default ''; each text max_length=32; operand text may contain only digits and optional decimal point and at most one decimal point; model is not frozen"
+    },
+    "OperandPairType": {
+      "fields": {
+        "operand_a": "float",
+        "operand_b": "float",
+        "operator_symbol": "str"
+      },
+      "rules": "Pydantic BaseModel; keyword arguments; extra forbidden; frozen; operand_a and operand_b ge=-1000000000.0 le=1000000000.0 and must be finite; operator_symbol min_length=1 max_length=1 and must be one of ['+','-','*','/']"
+    }
+  }
+}

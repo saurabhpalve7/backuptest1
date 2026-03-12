@@ -1,0 +1,8 @@
+{
+  "errorhandler": [
+    {
+      "name": "test_build_error_message_rejects_result_value_below_minimum_boundary",
+      "traceback": "\n**Message:** `Failed: DID NOT RAISE <class 'pydantic_core._pydantic_core.ValidationError'>`\n\n<details><summary>Traceback</summary>\n\n```python\n@pytest.mark.requirement(\"FR-05\")\n    def test_build_error_message_rejects_result_value_below_minimum_boundary():\n>       with pytest.raises(ValidationError):\nE       Failed: DID NOT RAISE <class 'pydantic_core._pydantic_core.ValidationError'>\n\ntest_errorhandler.py:81: Failed\n```\n</details>\n"
+    }
+  ]
+}

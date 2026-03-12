@@ -1,0 +1,58 @@
+{
+  "component_name": "ErrorHandler",
+  "requirements": [
+    {
+      "id": "ER-01",
+      "description": "The system shall display an error message for invalid operations."
+    }
+  ],
+  "design_contract": {
+    "description": "ErrorHandler receives CalculationResult input and maps error states to deterministic ErrorMessage output. It shall process only inputs with error_flag equal to 1, ignore OK results for message generation, and emit a generic error text 'ERROR' when status_code is unknown. ErrorMessage output shall map deterministically from status_code, with consistent message_text and message_code; if mapping fails, output message_text 'ERROR' and message_code 'INVOP'.",
+    "preconditions": "A CalculationResult has been received from ArithmeticEngine. Received CalculationResult contains error_flag equal to 1 for ErrorMessage emission.",
+    "postconditions": "An error message is prepared when an invalid operation exists. Error message is available for user-visible presentation or logging.",
+    "error_handling": "If status_code is unknown, emit generic error text 'ERROR'. If mapping fails, output message_text 'ERROR' and message_code 'INVOP'. Ignore OK results for message generation."
+  },
+  "methods_to_test": [
+    "to_error_message"
+  ],
+  "signatures": {
+    "to_error_message": {
+      "signature": "(self, payload: CalculationResultType) -> Optional[ErrorMessageType]",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "CalculationResultType": {
+      "fields": {
+        "result_value": "float",
+        "status_code": "StatusCode",
+        "error_flag": "int"
+      },
+      "rules": "keyword arguments only; extra fields forbidden; result_value must be finite and within [-1e18, 1e18]; error_flag must be 0 or 1; error_flag shall be 0 when status_code is OK and 1 when status_code is not OK"
+    },
+    "ErrorMessageType": {
+      "fields": {
+        "message_text": "str",
+        "message_code": "MessageCode"
+      },
+      "rules": "keyword arguments only; extra fields forbidden; message_text length 1..64 printable ASCII characters"
+    },
+    "StatusCode": {
+      "fields": {
+        "OK": "OK",
+        "DIVIDE_BY_ZERO": "DIVIDE_BY_ZERO",
+        "INVALID_INPUT": "INVALID_INPUT",
+        "INVALID_OPERATION": "INVALID_OPERATION"
+      },
+      "rules": "string enum"
+    },
+    "MessageCode": {
+      "fields": {
+        "DIV0": "DIV0",
+        "INVINPUT": "INVINPUT",
+        "INVOP": "INVOP"
+      },
+      "rules": "string enum"
+    }
+  }
+}

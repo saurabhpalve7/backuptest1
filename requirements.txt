@@ -1,0 +1,16 @@
+anyio>=4.0
+httpx>=0.28
+python-dotenv>=1.0
+fastmcp>=0.0.22
+any_agent[a2a]>=0.1.2
+mcp>=1.14
+openai>=1.42.0
+ruff>=0.5.0
+mlflow>=2.12
+litellm>=0.3.6
+smolagents[mcp] 
+smolagents
+Streamlit
+pytest 
+rich
+pydantic

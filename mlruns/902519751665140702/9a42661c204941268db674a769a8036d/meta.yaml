@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/palve/Downloads/finaltesting/mlruns/902519751665140702/9a42661c204941268db674a769a8036d/artifacts
+end_time: 1773313891705
+entry_point_name: ''
+experiment_id: '902519751665140702'
+lifecycle_stage: active
+run_id: 9a42661c204941268db674a769a8036d
+run_name: trace-llm-agent
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773313842434
+status: 3
+tags: []
+user_id: palve

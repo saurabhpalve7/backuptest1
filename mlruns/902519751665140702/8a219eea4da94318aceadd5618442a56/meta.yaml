@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/palve/Downloads/finaltesting/mlruns/902519751665140702/8a219eea4da94318aceadd5618442a56/artifacts
+end_time: 1773313730297
+entry_point_name: ''
+experiment_id: '902519751665140702'
+lifecycle_stage: active
+run_id: 8a219eea4da94318aceadd5618442a56
+run_name: coder-orchestrator
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773313597471
+status: 3
+tags: []
+user_id: palve

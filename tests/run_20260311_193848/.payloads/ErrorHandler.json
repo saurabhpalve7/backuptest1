@@ -1,0 +1,74 @@
+{
+  "component_name": "ErrorHandler",
+  "requirements": [
+    {
+      "id": "ER-01",
+      "description": "The system shall display an error message for invalid operations."
+    },
+    {
+      "id": "FR-05",
+      "description": "The system shall perform division between two numeric values and prevent division by zero."
+    }
+  ],
+  "design_contract": {
+    "description": "ErrorHandler processes CalculationResult input messages and transforms error results into deterministic, human-readable ErrorMessage outputs for display. It ignores non-error results and maps unknown error codes to a generic invalid-operation message.",
+    "preconditions": "CalculationResult received from ArithmeticEngine. Process only messages with status='ERROR' or error_code > 0 for error visualization.",
+    "postconditions": "Human-readable error text determined for display path and ErrorMessage emitted for user-facing presentation when an error condition is identified. For status='OK' messages, the handler remains idle and produces no output.",
+    "error_handling": "Ignore status='OK' messages and remain idle. If error_code is unknown, output generic message 'Invalid operation' with severity='error' and code 1999."
+  },
+  "methods_to_test": [
+    "build_error_message"
+  ],
+  "signatures": {
+    "build_error_message": {
+      "signature": "(self, calculation_result: CalculationResultType) -> ErrorMessageType | None",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "CalculationResultType": {
+      "fields": {
+        "result_value": "float",
+        "status": "CalculationStatus",
+        "error_code": "int"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra forbidden, frozen; result_value must be finite and between -1e18 and 1e18; status must be one of 'OK' or 'ERROR'; error_code 0..9999; error_code must be 0 when status='OK' and > 0 when status='ERROR'."
+    },
+    "ErrorMessageType": {
+      "fields": {
+        "message_text": "str",
+        "error_code": "int",
+        "severity": "SeverityLevel"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra forbidden, frozen; message_text length 1..128; error_code 1000..9999; severity must be one of 'warning' or 'error'."
+    },
+    "CalculationStatus": {
+      "fields": {
+        "OK": "str",
+        "ERROR": "str"
+      },
+      "rules": "Enum values: 'OK', 'ERROR'."
+    },
+    "SeverityLevel": {
+      "fields": {
+        "WARNING": "str",
+        "ERROR": "str"
+      },
+      "rules": "Enum values: 'warning', 'error'."
+    },
+    "ErrorCatalogEntry": {
+      "fields": {
+        "error_code": "int",
+        "message_text": "str",
+        "severity": "SeverityLevel"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra forbidden, frozen; error_code 1000..9999; message_text length 1..128; severity enum."
+    },
+    "ErrorCatalogType": {
+      "fields": {
+        "entries": "list[ErrorCatalogEntry]"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra forbidden, frozen; entries length 2..16."
+    }
+  }
+}

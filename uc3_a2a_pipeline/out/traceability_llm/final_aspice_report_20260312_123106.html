@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traceability Report</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #e0e0e0;
+        }
+
+        h1 {
+            color: #1a1a2e;
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle { color: #666; font-size: 1.2em; font-weight: 400; }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            border-left: 6px solid #667eea;
+            padding-left: 25px;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .metadata-item {
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .metadata-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .metadata-item span { color: #2c3e50; font-size: 1.1em; font-weight: 500; }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .summary-card {
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .summary-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+        .summary-card.pass { background: linear-gradient(135deg, #d4edda 0%, #a8e6cf 100%); border-top: 6px solid #28a745; }
+        .summary-card.fail { background: linear-gradient(135deg, #f8d7da 0%, #ff6b6b 100%); border-top: 6px solid #dc3545; }
+        .summary-card.info { background: linear-gradient(135deg, #d1ecf1 0%, #6bcfef 100%); border-top: 6px solid #17a2b8; }
+        .summary-card.warning { background: linear-gradient(135deg, #fff3cd 0%, #ffd93d 100%); border-top: 6px solid #ffc107; }
+        .summary-card.llm { background: linear-gradient(135deg, #e8daef 0%, #d2b4de 100%); border-top: 6px solid #9b59b6; }
+
+        .summary-card h3 { margin: 0 0 15px 0; color: #2c3e50; font-size: 1.1em; font-weight: 600; text-transform: uppercase; }
+        .summary-card .value { font-size: 48px; font-weight: 900; margin: 10px 0; color: #1a1a2e; }
+        .summary-card .label { font-size: 0.9em; color: #555; font-weight: 500; }
+
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 25px;
+            height: 30px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9em;
+            transition: width 0.8s ease;
+        }
+
+        .progress-bar.high { background: linear-gradient(90deg, #28a745 0%, #20c997 100%); }
+        .progress-bar.medium { background: linear-gradient(90deg, #ffc107 0%, #ff9800 100%); }
+        .progress-bar.low { background: linear-gradient(90deg, #dc3545 0%, #c82333 100%); }
+
+        /* Sticky Header */
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sticky-header.visible { display: flex; }
+        .sticky-header-content { display: flex; align-items: center; gap: 30px; }
+        .sticky-title { font-size: 1.1em; font-weight: 700; }
+        .sticky-status { padding: 8px 20px; border-radius: 20px; font-weight: 700; font-size: 0.9em; }
+        .sticky-status.pass { background: #28a745; }
+        .sticky-status.fail { background: #dc3545; }
+
+        /* Export Button */
+        .export-buttons {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.25rem;
+            display: flex;
+            gap: 0.625rem;
+            z-index: 1001;
+        }
+
+        .export-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 1.5rem;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-size: 0.9em;
+        }
+
+        .export-btn.print { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; }
+        .export-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            z-index: 999;
+            font-size: 24px;
+            border: none;
+        }
+
+        .back-to-top.visible { display: flex; }
+        .back-to-top:hover { transform: translateY(-5px); }
+
+        /* Expandable Sections */
+        .aspice-req-item {
+            background: white;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .aspice-req-item:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.15); transform: translateX(5px); }
+        .aspice-req-item.expanded { background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%); border-left-color: #4a5cd6; }
+
+        .aspice-req-header { display: flex; align-items: center; justify-content: space-between; }
+        .aspice-req-title { font-weight: 700; color: #2c3e50; font-size: 1.1em; }
+        .aspice-req-desc { color: #666; font-size: 0.95em; margin: 8px 0; }
+        .stat-value { font-size: 28px; font-weight: 800; color: #667eea; }
+
+        .expand-icon { font-size: 1.2em; color: #667eea; transition: transform 0.3s ease; }
+        .expand-icon.expanded { transform: rotate(90deg); }
+
+        .aspice-links-detail { display: none; margin-top: 20px; padding-top: 20px; border-top: 2px solid #e8f4f8; }
+        .aspice-links-detail.visible { display: block; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        td { padding: 14px; border-bottom: 1px solid #e0e0e0; background-color: #ffffff; }
+        tr:nth-child(even) td { background-color: #f8f9fa; }
+        tr:hover td { background-color: #e8f4f8; }
+
+        .badge { padding: 6px 14px; border-radius: 20px; color: white; font-size: 0.85em; font-weight: 700; text-transform: uppercase; display: inline-block; }
+        .badge-pass, .badge-confirmed { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); }
+        .badge-fail { background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); }
+        .badge-det-only { background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); }
+        .badge-llm { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); }
+
+        .link-type { padding: 6px 14px; border-radius: 15px; font-size: 0.8em; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: 700; display: inline-block; }
+
+        .confidence-bar { width: 80px; height: 20px; background: #ecf0f1; border-radius: 10px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        .confidence-fill { height: 100%; background: linear-gradient(90deg, #f39c12 0%, #27ae60 100%); }
+
+        /* Search */
+        .search-container { background: white; padding: 20px; border-radius: 12px; margin: 30px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .search-box { width: 100%; padding: 15px 20px; font-size: 1em; border: 2px solid #e0e0e0; border-radius: 25px; outline: none; }
+        .search-box:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        .search-results-info { margin-top: 10px; color: #666; font-size: 0.9em; }
+
+        /* Validation Section */
+        .validation-section {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left: 6px solid #28a745;
+            padding: 30px;
+            margin-top: 40px;
+            border-radius: 12px;
+        }
+
+        .validation-section h3 { color: #155724; margin-bottom: 20px; }
+        .validation-section ul { margin: 15px 0; padding-left: 25px; }
+        .validation-section li { margin: 10px 0; color: #155724; }
+
+        footer { margin-top: 60px; padding-top: 30px; border-top: 2px solid #e0e0e0; text-align: center; color: #7f8c8d; }
+
+        @media print {
+            body { background: white !important; }
+            .container { box-shadow: none !important; }
+            .sticky-header, .back-to-top, .export-buttons { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Header -->
+    <div class="sticky-header" id="stickyHeader">
+        <div class="sticky-header-content">
+            <span class="sticky-title">Traceability Report</span>
+            <span class="sticky-status pass">83% Coverage</span>
+        </div>
+    </div>
+
+    <!-- Export Button -->
+    <div class="export-buttons">
+        <button class="export-btn print" onclick="exportToPDF()" title="Export Report as PDF">📄 Export PDF</button>
+        
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to Top">↑</button>
+
+    <div class="container">
+        <header id="summary">
+            <h1>Traceability Report</h1>
+            <p class="subtitle">Bidirectional Traceability Analysis</p>
+        </header>
+
+        <div class="metadata-grid">
+            <div class="metadata-item">
+                <strong>Generated</strong>
+                <span>2026-03-12 13:32:30</span>
+            </div>
+            <div class="metadata-item">
+                <strong>Layers</strong>
+                <span>Requirements &middot; Architecture &middot; Design &middot; Code&middot; Unit Tests</span>
+            </div>
+        </div>
+
+        <h2>Executive Summary</h2>
+        <div class="summary-cards">
+            <div class="summary-card info">
+                <h3>Traceability Links</h3>
+                <div class="value">92</div>
+            </div>
+            <div class="summary-card fail">
+                <h3>Untracked Artifacts</h3>
+                <div class="value">8</div>
+            </div>
+            <div class="summary-card pass">
+                <h3>Traceability Assessment Coverage</h3>
+                <div class="value">83%</div>
+            </div>
+        </div>
+
+        <h2 id="bidirectional">Bidirectional Traceability Coverage</h2>
+        <p style="color: #555; margin-bottom: 25px;">Unique bidirectional link pairs established between artifacts:</p>
+
+        <div class="aspice-requirements">
+            <!-- Requirements ↔ Architecture -->
+            <div class="aspice-req-item" onclick="toggleAspiceSection('req-arch')">
+                <div class="aspice-req-header">
+                    <div style="flex: 1;">
+                        <div class="aspice-req-title">Requirements ↔ Architecture <span class="expand-icon" id="icon-req-arch">▶</span></div>
+                        <div class="aspice-req-desc">Bidirectional traceability between requirements and architecture blocks</div>
+                        <div style="margin-top: 10px;"><span class="stat-value">14 links</span></div>
+                    </div>
+                </div>
+                <div class="aspice-links-detail" id="links-req-arch">
+                    <table>
+                        <tr><th>Requirement</th><th style="text-align: center; width: 60px;">↔</th><th>Architecture Block</th></tr>
+                        <tr><td><strong>FR-01</strong><br/><small style='color: #999;'>APIKeyConfiguration</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIConfiguration</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>UI-01</strong><br/><small style='color: #999;'>APIKeyInput</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIConfiguration</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>FR-02</strong><br/><small style='color: #999;'>LocationInput</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInput</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>FR-07</strong><br/><small style='color: #999;'>InputValidation</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInput</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>UI-02</strong><br/><small style='color: #999;'>LocationInputUI</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInput</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>FR-03</strong><br/><small style='color: #999;'>CurrentWeatherFetch</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>FR-05</strong><br/><small style='color: #999;'>ForecastFetch</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>FR-06</strong><br/><small style='color: #999;'>APIErrorHandling</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>FR-04</strong><br/><small style='color: #999;'>WeatherDataDisplay</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>DataFormatter</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>FR-08</strong><br/><small style='color: #999;'>DataFormatting</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>DataFormatter</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>ER-01</strong><br/><small style='color: #999;'>InvalidAPIKeyError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ErrorHandler</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>ER-02</strong><br/><small style='color: #999;'>LocationNotFoundError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ErrorHandler</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>ER-03</strong><br/><small style='color: #999;'>NetworkError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ErrorHandler</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr><tr><td><strong>UI-03</strong><br/><small style='color: #999;'>WeatherDisplay</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherDisplay</strong><br/><small style='color: #999;'>Architecture Block</small></td></tr>
+                    </table>
+                    
+                </div>
+            </div>
+
+            <!-- Architecture ↔ Design -->
+            <div class="aspice-req-item" onclick="toggleAspiceSection('arch-design')">
+                <div class="aspice-req-header">
+                    <div style="flex: 1;">
+                        <div class="aspice-req-title">Architecture ↔ Detailed Design <span class="expand-icon" id="icon-arch-design">▶</span></div>
+                        <div class="aspice-req-desc">Bidirectional traceability between architecture blocks and detailed design elements</div>
+                        <div style="margin-top: 10px;"><span class="stat-value">15 links</span></div>
+                    </div>
+                </div>
+                <div class="aspice-links-detail" id="links-arch-design">
+                    <table>
+                        <tr><th>Architecture Block</th><th style="text-align: center; width: 60px;">↔</th><th>Design Element</th></tr>
+                        <tr><td><strong>APIConfiguration</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>LocationInput</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CityNameInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>LocationInput</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CoordinatesInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ValidatedAPIKey</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>APIConfiguration</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyConfigurationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>LocationInput</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInputValidationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>DataFormatter</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>DataFormatter</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ErrorHandler</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>NetworkErrorRecoveryFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ErrorHandler</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyConfigurationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ErrorHandler</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInputValidationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>WeatherDisplay</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>WeatherDisplay</strong><br/><small style='color: #999;'>Architecture Block</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr>
+                    </table>
+                    
+                </div>
+            </div>
+
+            <!-- Design ↔ Code -->
+            <div class="aspice-req-item" onclick="toggleAspiceSection('design-code')">
+                <div class="aspice-req-header">
+                    <div style="flex: 1;">
+                        <div class="aspice-req-title">Detailed Design ↔ Source Code <span class="expand-icon" id="icon-design-code">▶</span></div>
+                        <div class="aspice-req-desc">Bidirectional traceability between detailed design elements and source code</div>
+                        <div style="margin-top: 10px;"><span class="stat-value">17 links</span></div>
+                    </div>
+                </div>
+                <div class="aspice-links-detail" id="links-design-code">
+                    <table>
+                        <tr><th>Design Element</th><th style="text-align: center; width: 60px;">↔</th><th>Source Code</th></tr>
+                        <tr><td><strong>APIKeyInput</strong><br/><small style='color: #999;'>Interface</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIConfiguration</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">api_configuration.py</small></td></tr><tr><td><strong>CityNameInput</strong><br/><small style='color: #999;'>Interface</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInput</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">location_input.py</small></td></tr><tr><td><strong>CoordinatesInput</strong><br/><small style='color: #999;'>Interface</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInput</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">location_input.py</small></td></tr><tr><td><strong>LocationData</strong><br/><small style='color: #999;'>Data Type</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">weather_api_client.py</small></td></tr><tr><td><strong>ValidatedAPIKey</strong><br/><small style='color: #999;'>Interface</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">weather_api_client.py</small></td></tr><tr><td><strong>CurrentWeatherData</strong><br/><small style='color: #999;'>Data Type</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>DataFormatter</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">data_formatter.py</small></td></tr><tr><td><strong>ForecastData</strong><br/><small style='color: #999;'>Data Type</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>DataFormatter</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">data_formatter.py</small></td></tr><tr><td><strong>APIError</strong><br/><small style='color: #999;'>Data Type</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ErrorHandler</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">error_handler.py</small></td></tr><tr><td><strong>ValidationError</strong><br/><small style='color: #999;'>Data Type</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ErrorHandler</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">error_handler.py</small></td></tr><tr><td><strong>FormattedWeatherDisplay</strong><br/><small style='color: #999;'>Data Type</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherDisplay</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">weather_display.py</small></td></tr><tr><td><strong>ErrorMessage</strong><br/><small style='color: #999;'>Data Type</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherDisplay</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">weather_display.py</small></td></tr><tr><td><strong>VisualOutput</strong><br/><small style='color: #999;'>Data Type</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherDisplay</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">weather_display.py</small></td></tr><tr><td><strong>APIKeyConfigurationFlow</strong><br/><small style='color: #999;'>Interaction</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIConfiguration</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">api_configuration.py</small></td></tr><tr><td><strong>LocationInputValidationFlow</strong><br/><small style='color: #999;'>Interaction</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInput</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">location_input.py</small></td></tr><tr><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">weather_api_client.py</small></td></tr><tr><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">weather_api_client.py</small></td></tr><tr><td><strong>NetworkErrorRecoveryFlow</strong><br/><small style='color: #999;'>Interaction</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ErrorHandler</strong><br/><small style='color: #999;'>Class</small><br/><small style="color: #888; font-family: monospace; font-size: 10px;">error_handler.py</small></td></tr>
+                    </table>
+                    
+                    
+                </div>
+            </div>
+
+            <!-- Requirements ↔ Design -->
+            <div class="aspice-req-item" onclick="toggleAspiceSection('req-design')">
+                <div class="aspice-req-header">
+                    <div style="flex: 1;">
+                        <div class="aspice-req-title">Requirements ↔ Detailed Design <span class="expand-icon" id="icon-req-design">▶</span></div>
+                        <div class="aspice-req-desc">Bidirectional traceability between detailed design elements and requirements</div>
+                        <div style="margin-top: 10px;"><span class="stat-value">37 links</span></div>
+                    </div>
+                </div>
+                <div class="aspice-links-detail" id="links-req-design">
+                    <table>
+                        <tr><th>Requirement</th><th style="text-align: center; width: 60px;">↔</th><th>Design Element</th></tr>
+                        <tr><td><strong>FR-01</strong><br/><small style='color: #999;'>APIKeyConfiguration</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>FR-01</strong><br/><small style='color: #999;'>APIKeyConfiguration</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyConfigurationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>UI-01</strong><br/><small style='color: #999;'>APIKeyInput</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>UI-01</strong><br/><small style='color: #999;'>APIKeyInput</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyConfigurationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-02</strong><br/><small style='color: #999;'>LocationInput</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CityNameInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>FR-02</strong><br/><small style='color: #999;'>LocationInput</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CoordinatesInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>FR-02</strong><br/><small style='color: #999;'>LocationInput</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInputValidationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-07</strong><br/><small style='color: #999;'>InputValidation</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CityNameInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>FR-07</strong><br/><small style='color: #999;'>InputValidation</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CoordinatesInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>FR-07</strong><br/><small style='color: #999;'>InputValidation</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInputValidationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>UI-02</strong><br/><small style='color: #999;'>LocationInputUI</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CityNameInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>UI-02</strong><br/><small style='color: #999;'>LocationInputUI</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CoordinatesInput</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>UI-02</strong><br/><small style='color: #999;'>LocationInputUI</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInputValidationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-03</strong><br/><small style='color: #999;'>CurrentWeatherFetch</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ValidatedAPIKey</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>FR-03</strong><br/><small style='color: #999;'>CurrentWeatherFetch</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-03</strong><br/><small style='color: #999;'>CurrentWeatherFetch</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-05</strong><br/><small style='color: #999;'>ForecastFetch</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ValidatedAPIKey</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>FR-05</strong><br/><small style='color: #999;'>ForecastFetch</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-05</strong><br/><small style='color: #999;'>ForecastFetch</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-06</strong><br/><small style='color: #999;'>APIErrorHandling</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ValidatedAPIKey</strong><br/><small style='color: #999;'>Interface</small></td></tr><tr><td><strong>FR-06</strong><br/><small style='color: #999;'>APIErrorHandling</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-06</strong><br/><small style='color: #999;'>APIErrorHandling</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-04</strong><br/><small style='color: #999;'>WeatherDataDisplay</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-04</strong><br/><small style='color: #999;'>WeatherDataDisplay</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-08</strong><br/><small style='color: #999;'>DataFormatting</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>FR-08</strong><br/><small style='color: #999;'>DataFormatting</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ER-01</strong><br/><small style='color: #999;'>InvalidAPIKeyError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>NetworkErrorRecoveryFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ER-01</strong><br/><small style='color: #999;'>InvalidAPIKeyError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyConfigurationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ER-01</strong><br/><small style='color: #999;'>InvalidAPIKeyError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInputValidationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ER-02</strong><br/><small style='color: #999;'>LocationNotFoundError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>NetworkErrorRecoveryFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ER-02</strong><br/><small style='color: #999;'>LocationNotFoundError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyConfigurationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ER-02</strong><br/><small style='color: #999;'>LocationNotFoundError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInputValidationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ER-03</strong><br/><small style='color: #999;'>NetworkError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>NetworkErrorRecoveryFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ER-03</strong><br/><small style='color: #999;'>NetworkError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>APIKeyConfigurationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>ER-03</strong><br/><small style='color: #999;'>NetworkError</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>LocationInputValidationFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>UI-03</strong><br/><small style='color: #999;'>WeatherDisplay</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>CurrentWeatherRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr><tr><td><strong>UI-03</strong><br/><small style='color: #999;'>WeatherDisplay</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>ForecastRetrievalFlow</strong><br/><small style='color: #999;'>Interaction</small></td></tr>
+                    </table>
+                    
+                </div>
+            </div>
+
+            <!-- Requirements ↔ Code -->
+            <div class="aspice-req-item" onclick="toggleAspiceSection('req-code')">
+                <div class="aspice-req-header">
+                    <div style="flex: 1;">
+                        <div class="aspice-req-title">Source Code ↔ Requirements <span class="expand-icon" id="icon-req-code">▶</span></div>
+                        <div class="aspice-req-desc">Bidirectional traceability between source code and requirements</div>
+                        <div style="margin-top: 10px;"><span class="stat-value">9 links</span></div>
+                    </div>
+                </div>
+                <div class="aspice-links-detail" id="links-req-code">
+                    <table>
+                        <tr><th>Source Code</th><th style="text-align: center; width: 60px;">↔</th><th>Requirement</th></tr>
+                        <tr><td><strong>LocationInput</strong><br/><small style='color: #999;'>Class</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>FR-02</strong><br/><small style='color: #999;'>LocationInput</small></td></tr><tr><td><strong>LocationInput</strong><br/><small style='color: #999;'>Class</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>FR-07</strong><br/><small style='color: #999;'>InputValidation</small></td></tr><tr><td><strong>WeatherDisplay</strong><br/><small style='color: #999;'>Class</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>FR-04</strong><br/><small style='color: #999;'>WeatherDataDisplay</small></td></tr><tr><td><strong>WeatherDisplay</strong><br/><small style='color: #999;'>Class</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>UI-03</strong><br/><small style='color: #999;'>WeatherDisplay</small></td></tr><tr><td><strong>render_error</strong><br/><small style='color: #999;'>Function</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>FR-06</strong><br/><small style='color: #999;'>APIErrorHandling</small></td></tr><tr><td><strong>DataFormatter</strong><br/><small style='color: #999;'>Class</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>FR-08</strong><br/><small style='color: #999;'>DataFormatting</small></td></tr><tr><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Class</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>FR-03</strong><br/><small style='color: #999;'>CurrentWeatherFetch</small></td></tr><tr><td><strong>WeatherAPIClient</strong><br/><small style='color: #999;'>Class</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>FR-05</strong><br/><small style='color: #999;'>ForecastFetch</small></td></tr><tr><td><strong>APIConfiguration</strong><br/><small style='color: #999;'>Class</small></td><td style='text-align: center; color: #667eea; font-weight: bold; font-size: 1.2em;'>↔</td><td><strong>FR-01</strong><br/><small style='color: #999;'>APIKeyConfiguration</small></td></tr>
+                    </table>
+                    
+                </div>
+            </div>
+
+            <!-- Source Code ↔ Unit Tests --><div class="aspice-req-item" onclick="toggleAspiceSection('code-tests')"><div class="aspice-req-header"><div style="flex: 1;"><div class="aspice-req-title">Source Code &#8596; Unit Tests <span class="expand-icon" id="icon-code-tests">&#9658;</span></div><div class="aspice-req-desc">LLM-generated direct code element&harr;unit test links</div><div style="margin-top: 10px;"><span class="stat-value">3 code elements</span></div></div></div><div class="aspice-links-detail" id="links-code-tests"><table><tr><th>Source Code Element</th><th>Unit Tests</th></tr><tr><td><strong>build_location</strong></td><td><details onclick='event.stopPropagation()'><summary style='cursor:pointer; color:#2980b9;'>19 tests</summary><div style='margin-top:4px;'><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_accepts_valid_city_mode_with_trimmed_city_name</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_accepts_valid_coordinates_mode</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_accepts_boundary_coordinate_values</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_unsupported_mode</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_city_names[None]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_city_names[]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_city_names[   ]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_city_names[Paris123]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_city_names[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_coordinates[None-10.0]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_coordinates[10.0-None]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_coordinates[91.0-10.0]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_coordinates[-91.0-10.0]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_coordinates[10.0-181.0]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_coordinates[10.0--181.0]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_coordinates[north-10.0]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_invalid_coordinates[10.0-east]</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_build_location_rejects_missing_location_source_in_coordinates_mode</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#888;">test_build_location_rejects_both_city_and_coordinates_active_in_city_mode</div></div></details></td></tr><tr><td><strong>format_weather</strong></td><td><details onclick='event.stopPropagation()'><summary style='cursor:pointer; color:#2980b9;'>14 tests</summary><div style='margin-top:4px;'><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_returns_display_with_current_and_five_forecast_entries</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_current_summary_contains_current_weather_condition</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_metrics_or_summary_present_temperature_humidity_and_wind_information</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_rejects_current_weather_with_missing_mandatory_field</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_rejects_current_weather_with_humidity_out_of_range</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_rejects_current_weather_with_negative_wind_speed</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_uses_readable_units_in_output_text</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_forecast_entries_are_human_readable_and_non_empty</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_forecast_output_preserves_all_five_input_entries</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_rejects_current_weather_with_empty_condition_text</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_rejects_forecast_with_less_than_five_entries</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_rejects_forecast_with_more_than_five_entries</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_rejects_malformed_forecast_entry</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_format_weather_rejects_extra_fields_in_models</div></div></details></td></tr><tr><td><strong>to_error_message</strong></td><td><details onclick='event.stopPropagation()'><summary style='cursor:pointer; color:#2980b9;'>6 tests</summary><div style='margin-top:4px;'><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#c0392b;">test_to_error_message_invalid_api_key_maps_to_clear_api_error</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#c0392b;">test_to_error_message_unknown_api_code_falls_back_to_generic_message</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#c0392b;">test_to_error_message_location_not_found_maps_to_helpful_message</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#c0392b;">test_to_error_message_unknown_validation_code_falls_back_to_validation_error</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#27ae60;">test_to_error_message_unexpected_exception_maps_to_unexpected_error</div><div style="font-size:11px; padding:1px 0; font-family:monospace; color:#c0392b;">test_to_error_message_network_error_enables_retry</div></div></details></td></tr></table></div></div>
+
+            <!-- Requirements ↔ Unit Tests --><div class="aspice-req-item" onclick="toggleAspiceSection('req-tests')"><div class="aspice-req-header"><div style="flex: 1;"><div class="aspice-req-title">Requirements &#8596; Unit Tests <span class="expand-icon" id="icon-req-tests">&#9658;</span></div><div class="aspice-req-desc">Unit test execution results per requirement</div><div style="margin-top: 10px;"><span class="stat-value">66 unit tests</span></div></div></div><div class="aspice-links-detail" id="links-req-tests"><table><tr><th>Requirement</th><th style="text-align:center; width:80px;">Unit Tests</th><th>Result</th></tr><tr><td><strong>ER-01</strong><br/><small style='color:#666; font-weight:400;'>InvalidAPIKeyError</small></td><td style='text-align:center;'>2</td><td style='color:#e67e22;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>0/2 Passed &middot; 2 Bug</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#c0392b;'>test_to_error_message_invalid_api_key_maps_to_clear_api_error</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#c0392b;'>test_to_error_message_unknown_api_code_falls_back_to_generic_message</div></div></details></td></tr><tr><td><strong>ER-02</strong><br/><small style='color:#666; font-weight:400;'>LocationNotFoundError</small></td><td style='text-align:center;'>2</td><td style='color:#e67e22;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>0/2 Passed &middot; 2 Bug</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#c0392b;'>test_to_error_message_location_not_found_maps_to_helpful_message</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#c0392b;'>test_to_error_message_unknown_validation_code_falls_back_to_validation_error</div></div></details></td></tr><tr><td><strong>ER-03</strong><br/><small style='color:#666; font-weight:400;'>NetworkError</small></td><td style='text-align:center;'>2</td><td style='color:#e67e22;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>1/2 Passed &middot; 1 Bug</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_to_error_message_unexpected_exception_maps_to_unexpected_error</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#c0392b;'>test_to_error_message_network_error_enables_retry</div></div></details></td></tr><tr><td><strong>FR-01</strong><br/><small style='color:#666; font-weight:400;'>APIKeyConfiguration</small></td><td style='text-align:center;'>8</td><td style='color:#e67e22;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>7/8 Passed &middot; 1 Bug</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_validate_and_store_rejects_empty_input_after_trimming_and_does_not_store_output</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_validate_and_store_rejects_long_key_and_does_not_emit_validated_output</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_validate_and_store_rejects_internal_whitespace_even_if_trimmed_length_is_64</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_validate_and_store_timeout_raises_timeout_code_and_does_not_store_output</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_apikeyinputdata_model_rejects_empty_input</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_apikeydata_model_rejects_short_length</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_apikeydata_model_rejects_long_length</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#c0392b;'>test_validate_and_store_accepts_and_stores_valid_64_char_alphanumeric_key</div></div></details></td></tr><tr><td><strong>FR-02</strong><br/><small style='color:#666; font-weight:400;'>LocationInput</small></td><td style='text-align:center;'>3</td><td style='color:#27ae60;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>3/3 Passed</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_accepts_valid_city_mode_with_trimmed_city_name</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_accepts_valid_coordinates_mode</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_accepts_boundary_coordinate_values</div></div></details></td></tr><tr><td><strong>FR-03</strong><br/><small style='color:#666; font-weight:400;'>CurrentWeatherFetch</small></td><td style='text-align:center;'>4</td><td style='color:#e67e22;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>2/4 Passed &middot; 2 Bug</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_params_returns_city_query_for_city_mode</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_params_returns_coordinates_for_coordinate_mode</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#c0392b;'>test_parse_current_weather_returns_model_for_valid_payload</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#c0392b;'>test_fetch_weather_returns_current_and_forecast_models</div></div></details></td></tr><tr><td><strong>FR-04</strong><br/><small style='color:#666; font-weight:400;'>WeatherDataDisplay</small></td><td style='text-align:center;'>6</td><td style='color:#27ae60;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>6/6 Passed</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_returns_display_with_current_and_five_forecast_entries</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_current_summary_contains_current_weather_condition</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_metrics_or_summary_present_temperature_humidity_and_wind_information</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_rejects_current_weather_with_missing_mandatory_field</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_rejects_current_weather_with_humidity_out_of_range</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_rejects_current_weather_with_negative_wind_speed</div></div></details></td></tr><tr><td><strong>FR-05</strong><br/><small style='color:#666; font-weight:400;'>ForecastFetch</small></td><td style='text-align:center;'>1</td><td style='color:#e67e22;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>0/1 Passed &middot; 1 Bug</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#c0392b;'>test_parse_forecast_returns_five_entries_for_valid_payload</div></div></details></td></tr><tr><td><strong>FR-06</strong><br/><small style='color:#666; font-weight:400;'>APIErrorHandling</small></td><td style='text-align:center;'>9</td><td style='color:#27ae60;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>9/9 Passed</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_perform_request_returns_json_for_success</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_perform_request_raises_api_error_for_network_failure</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_perform_request_raises_api_error_for_malformed_json_response</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_perform_request_raises_api_error_on_unauthorized_status</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_perform_request_raises_api_error_on_not_found_status</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_perform_request_raises_api_error_on_generic_http_failure</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_parse_current_weather_raises_api_error_for_malformed_payload</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_parse_forecast_raises_api_error_when_fewer_than_five_entries</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_fetch_weather_raises_api_error_for_invalid_api_key_length</div></div></details></td></tr><tr><td><strong>FR-07</strong><br/><small style='color:#666; font-weight:400;'>InputValidation</small></td><td style='text-align:center;'>16</td><td style='color:#7f8c8d;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>15/16 Passed &middot; 1 Excl.</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_unsupported_mode</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_city_names[None]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_city_names[]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_city_names[   ]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_city_names[Paris123]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_city_names[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_coordinates[None-10.0]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_coordinates[10.0-None]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_coordinates[91.0-10.0]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_coordinates[-91.0-10.0]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_coordinates[10.0-181.0]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_coordinates[10.0--181.0]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_coordinates[north-10.0]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_invalid_coordinates[10.0-east]</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_build_location_rejects_missing_location_source_in_coordinates_mode</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#888;'>test_build_location_rejects_both_city_and_coordinates_active_in_city_mode</div></div></details></td></tr><tr><td><strong>FR-08</strong><br/><small style='color:#666; font-weight:400;'>DataFormatting</small></td><td style='text-align:center;'>8</td><td style='color:#27ae60;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>8/8 Passed</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_uses_readable_units_in_output_text</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_forecast_entries_are_human_readable_and_non_empty</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_forecast_output_preserves_all_five_input_entries</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_rejects_current_weather_with_empty_condition_text</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_rejects_forecast_with_less_than_five_entries</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_rejects_forecast_with_more_than_five_entries</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_rejects_malformed_forecast_entry</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_format_weather_rejects_extra_fields_in_models</div></div></details></td></tr><tr><td><strong>UI-01</strong><br/><small style='color:#666; font-weight:400;'>APIKeyInput</small></td><td style='text-align:center;'>5</td><td style='color:#27ae60;'><details onclick='event.stopPropagation()'><summary style='cursor:pointer; font-weight:600;'>5/5 Passed</summary><div style='margin-top:6px;'><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_validate_and_store_trims_surrounding_whitespace_before_validation_and_storage</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_validate_and_store_rejects_short_key_and_does_not_emit_validated_output</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_validate_and_store_rejects_non_alphanumeric_characters_and_does_not_store_output</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_apikeyinputdata_model_accepts_keyword_argument_for_non_empty_input</div><div style='font-size:11px; padding:2px 0; font-family:monospace; color:#27ae60;'>test_apikeydata_model_accepts_exactly_64_characters</div></div></details></td></tr></table><p style="margin-top:10px; font-size:11px; color:#888;">Excl. = Failed (Test Error) &mdash; test infra issue, excluded from result. Bug = Failed (Bug) &mdash; source code did not satisfy the contract.</p></div></div>
+        </div>
+
+        <h2 id="matrix">Full Traceability Matrix</h2>
+
+        <div class="search-container">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search traceability links (requirement ID, architecture block, design element, code...)">
+            <div class="search-results-info" id="searchResultsInfo"></div>
+        </div>
+
+        <table id="traceabilityTable">
+            <thead>
+                <tr>
+                    <th>Source Type</th>
+                    <th>Source</th>
+                    <th>Link Type</th>
+                    <th>Target Type</th>
+                    <th>Target</th>
+                </tr>
+            </thead>
+            <tbody id="traceabilityTableBody">
+                <tr class='trace-row' data-index='0' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>FR-01</strong><br/><small style='color:#999;'>APIKeyConfiguration</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>APIConfiguration</td></tr><tr class='trace-row' data-index='1' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>UI-01</strong><br/><small style='color:#999;'>APIKeyInput</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>APIConfiguration</td></tr><tr class='trace-row' data-index='2' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>FR-02</strong><br/><small style='color:#999;'>LocationInput</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>LocationInput</td></tr><tr class='trace-row' data-index='3' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>FR-07</strong><br/><small style='color:#999;'>InputValidation</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>LocationInput</td></tr><tr class='trace-row' data-index='4' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>UI-02</strong><br/><small style='color:#999;'>LocationInputUI</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>LocationInput</td></tr><tr class='trace-row' data-index='5' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>FR-03</strong><br/><small style='color:#999;'>CurrentWeatherFetch</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>WeatherAPIClient</td></tr><tr class='trace-row' data-index='6' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>FR-05</strong><br/><small style='color:#999;'>ForecastFetch</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>WeatherAPIClient</td></tr><tr class='trace-row' data-index='7' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>FR-06</strong><br/><small style='color:#999;'>APIErrorHandling</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>WeatherAPIClient</td></tr><tr class='trace-row' data-index='8' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>FR-04</strong><br/><small style='color:#999;'>WeatherDataDisplay</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>DataFormatter</td></tr><tr class='trace-row' data-index='9' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>FR-08</strong><br/><small style='color:#999;'>DataFormatting</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>DataFormatter</td></tr><tr class='trace-row' data-index='10' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>ER-01</strong><br/><small style='color:#999;'>InvalidAPIKeyError</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>ErrorHandler</td></tr><tr class='trace-row' data-index='11' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>ER-02</strong><br/><small style='color:#999;'>LocationNotFoundError</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>ErrorHandler</td></tr><tr class='trace-row' data-index='12' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>ER-03</strong><br/><small style='color:#999;'>NetworkError</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>ErrorHandler</td></tr><tr class='trace-row' data-index='13' data-link-type='requirement_to_architecture'><td><strong>Requirement</strong></td><td><strong>UI-03</strong><br/><small style='color:#999;'>WeatherDisplay</small></td><td><span class='link-type'>Req → to → Arch</span></td><td><strong>Architecture Block</strong></td><td>WeatherDisplay</td></tr><tr class='trace-row' data-index='14' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>APIConfiguration</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interface</strong></td><td>APIKeyInput</td></tr><tr class='trace-row' data-index='15' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>LocationInput</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interface</strong></td><td>CityNameInput</td></tr><tr class='trace-row' data-index='16' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>LocationInput</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interface</strong></td><td>CoordinatesInput</td></tr><tr class='trace-row' data-index='17' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>WeatherAPIClient</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interface</strong></td><td>ValidatedAPIKey</td></tr><tr class='trace-row' data-index='18' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>APIConfiguration</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>APIKeyConfigurationFlow</td></tr><tr class='trace-row' data-index='19' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>LocationInput</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>LocationInputValidationFlow</td></tr><tr class='trace-row' data-index='20' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>WeatherAPIClient</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td></tr><tr class='trace-row' data-index='21' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>WeatherAPIClient</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td></tr><tr class='trace-row' data-index='22' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>DataFormatter</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td></tr><tr class='trace-row' data-index='23' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>DataFormatter</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td></tr><tr class='trace-row' data-index='24' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>ErrorHandler</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>NetworkErrorRecoveryFlow</td></tr><tr class='trace-row' data-index='25' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>ErrorHandler</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>APIKeyConfigurationFlow</td></tr><tr class='trace-row' data-index='26' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>ErrorHandler</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>LocationInputValidationFlow</td></tr><tr class='trace-row' data-index='27' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>WeatherDisplay</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td></tr><tr class='trace-row' data-index='28' data-link-type='architecture_to_design'><td><strong>Architecture Block</strong></td><td>WeatherDisplay</td><td><span class='link-type'>Arch → to → Design</span></td><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td></tr><tr class='trace-row' data-index='29' data-link-type='design_to_code'><td><strong>Interface</strong></td><td>APIKeyInput</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>APIConfiguration</td></tr><tr class='trace-row' data-index='30' data-link-type='design_to_code'><td><strong>Interface</strong></td><td>CityNameInput</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>LocationInput</td></tr><tr class='trace-row' data-index='31' data-link-type='design_to_code'><td><strong>Interface</strong></td><td>CoordinatesInput</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>LocationInput</td></tr><tr class='trace-row' data-index='32' data-link-type='design_to_code'><td><strong>Data Type</strong></td><td>LocationData</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>WeatherAPIClient</td></tr><tr class='trace-row' data-index='33' data-link-type='design_to_code'><td><strong>Interface</strong></td><td>ValidatedAPIKey</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>WeatherAPIClient</td></tr><tr class='trace-row' data-index='34' data-link-type='design_to_code'><td><strong>Data Type</strong></td><td>CurrentWeatherData</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>DataFormatter</td></tr><tr class='trace-row' data-index='35' data-link-type='design_to_code'><td><strong>Data Type</strong></td><td>ForecastData</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>DataFormatter</td></tr><tr class='trace-row' data-index='36' data-link-type='design_to_code'><td><strong>Data Type</strong></td><td>APIError</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>ErrorHandler</td></tr><tr class='trace-row' data-index='37' data-link-type='design_to_code'><td><strong>Data Type</strong></td><td>ValidationError</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>ErrorHandler</td></tr><tr class='trace-row' data-index='38' data-link-type='design_to_code'><td><strong>Data Type</strong></td><td>FormattedWeatherDisplay</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>WeatherDisplay</td></tr><tr class='trace-row' data-index='39' data-link-type='design_to_code'><td><strong>Data Type</strong></td><td>ErrorMessage</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>WeatherDisplay</td></tr><tr class='trace-row' data-index='40' data-link-type='design_to_code'><td><strong>Data Type</strong></td><td>VisualOutput</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>WeatherDisplay</td></tr><tr class='trace-row' data-index='41' data-link-type='design_to_code'><td><strong>Interaction</strong></td><td>APIKeyConfigurationFlow</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>APIConfiguration</td></tr><tr class='trace-row' data-index='42' data-link-type='design_to_code'><td><strong>Interaction</strong></td><td>LocationInputValidationFlow</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>LocationInput</td></tr><tr class='trace-row' data-index='43' data-link-type='design_to_code'><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>WeatherAPIClient</td></tr><tr class='trace-row' data-index='44' data-link-type='design_to_code'><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>WeatherAPIClient</td></tr><tr class='trace-row' data-index='45' data-link-type='design_to_code'><td><strong>Interaction</strong></td><td>NetworkErrorRecoveryFlow</td><td><span class='link-type'>Design → to → Code</span></td><td><strong>Class</strong></td><td>ErrorHandler</td></tr><tr class='trace-row' data-index='46' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-01</strong><br/><small style='color:#999;'>APIKeyConfiguration</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>APIKeyInput</td></tr><tr class='trace-row' data-index='47' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-01</strong><br/><small style='color:#999;'>APIKeyConfiguration</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>APIKeyConfigurationFlow</td></tr><tr class='trace-row' data-index='48' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>UI-01</strong><br/><small style='color:#999;'>APIKeyInput</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>APIKeyInput</td></tr><tr class='trace-row' data-index='49' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>UI-01</strong><br/><small style='color:#999;'>APIKeyInput</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>APIKeyConfigurationFlow</td></tr><tr class='trace-row' data-index='50' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-02</strong><br/><small style='color:#999;'>LocationInput</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>CityNameInput</td></tr><tr class='trace-row' data-index='51' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-02</strong><br/><small style='color:#999;'>LocationInput</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>CoordinatesInput</td></tr><tr class='trace-row' data-index='52' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-02</strong><br/><small style='color:#999;'>LocationInput</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>LocationInputValidationFlow</td></tr><tr class='trace-row' data-index='53' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-07</strong><br/><small style='color:#999;'>InputValidation</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>CityNameInput</td></tr><tr class='trace-row' data-index='54' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-07</strong><br/><small style='color:#999;'>InputValidation</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>CoordinatesInput</td></tr><tr class='trace-row' data-index='55' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-07</strong><br/><small style='color:#999;'>InputValidation</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>LocationInputValidationFlow</td></tr><tr class='trace-row' data-index='56' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>UI-02</strong><br/><small style='color:#999;'>LocationInputUI</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>CityNameInput</td></tr><tr class='trace-row' data-index='57' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>UI-02</strong><br/><small style='color:#999;'>LocationInputUI</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>CoordinatesInput</td></tr><tr class='trace-row' data-index='58' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>UI-02</strong><br/><small style='color:#999;'>LocationInputUI</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>LocationInputValidationFlow</td></tr><tr class='trace-row' data-index='59' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-03</strong><br/><small style='color:#999;'>CurrentWeatherFetch</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>ValidatedAPIKey</td></tr><tr class='trace-row' data-index='60' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-03</strong><br/><small style='color:#999;'>CurrentWeatherFetch</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td></tr><tr class='trace-row' data-index='61' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-03</strong><br/><small style='color:#999;'>CurrentWeatherFetch</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td></tr><tr class='trace-row' data-index='62' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-05</strong><br/><small style='color:#999;'>ForecastFetch</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>ValidatedAPIKey</td></tr><tr class='trace-row' data-index='63' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-05</strong><br/><small style='color:#999;'>ForecastFetch</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td></tr><tr class='trace-row' data-index='64' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-05</strong><br/><small style='color:#999;'>ForecastFetch</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td></tr><tr class='trace-row' data-index='65' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-06</strong><br/><small style='color:#999;'>APIErrorHandling</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interface</strong></td><td>ValidatedAPIKey</td></tr><tr class='trace-row' data-index='66' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-06</strong><br/><small style='color:#999;'>APIErrorHandling</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td></tr><tr class='trace-row' data-index='67' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-06</strong><br/><small style='color:#999;'>APIErrorHandling</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td></tr><tr class='trace-row' data-index='68' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-04</strong><br/><small style='color:#999;'>WeatherDataDisplay</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td></tr><tr class='trace-row' data-index='69' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-04</strong><br/><small style='color:#999;'>WeatherDataDisplay</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td></tr><tr class='trace-row' data-index='70' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-08</strong><br/><small style='color:#999;'>DataFormatting</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td></tr><tr class='trace-row' data-index='71' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>FR-08</strong><br/><small style='color:#999;'>DataFormatting</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td></tr><tr class='trace-row' data-index='72' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>ER-01</strong><br/><small style='color:#999;'>InvalidAPIKeyError</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>NetworkErrorRecoveryFlow</td></tr><tr class='trace-row' data-index='73' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>ER-01</strong><br/><small style='color:#999;'>InvalidAPIKeyError</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>APIKeyConfigurationFlow</td></tr><tr class='trace-row' data-index='74' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>ER-01</strong><br/><small style='color:#999;'>InvalidAPIKeyError</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>LocationInputValidationFlow</td></tr><tr class='trace-row' data-index='75' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>ER-02</strong><br/><small style='color:#999;'>LocationNotFoundError</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>NetworkErrorRecoveryFlow</td></tr><tr class='trace-row' data-index='76' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>ER-02</strong><br/><small style='color:#999;'>LocationNotFoundError</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>APIKeyConfigurationFlow</td></tr><tr class='trace-row' data-index='77' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>ER-02</strong><br/><small style='color:#999;'>LocationNotFoundError</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>LocationInputValidationFlow</td></tr><tr class='trace-row' data-index='78' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>ER-03</strong><br/><small style='color:#999;'>NetworkError</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>NetworkErrorRecoveryFlow</td></tr><tr class='trace-row' data-index='79' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>ER-03</strong><br/><small style='color:#999;'>NetworkError</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>APIKeyConfigurationFlow</td></tr><tr class='trace-row' data-index='80' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>ER-03</strong><br/><small style='color:#999;'>NetworkError</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>LocationInputValidationFlow</td></tr><tr class='trace-row' data-index='81' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>UI-03</strong><br/><small style='color:#999;'>WeatherDisplay</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>CurrentWeatherRetrievalFlow</td></tr><tr class='trace-row' data-index='82' data-link-type='requirement_to_design'><td><strong>Requirement</strong></td><td><strong>UI-03</strong><br/><small style='color:#999;'>WeatherDisplay</small></td><td><span class='link-type'>Req → to → Design</span></td><td><strong>Interaction</strong></td><td>ForecastRetrievalFlow</td></tr><tr class='trace-row' data-index='83' data-link-type='requirement_to_code'><td><strong>Requirement</strong></td><td><strong>FR-02</strong><br/><small style='color:#999;'>LocationInput</small></td><td><span class='link-type'>Req → to → Code</span></td><td><strong>Class</strong></td><td>LocationInput</td></tr><tr class='trace-row' data-index='84' data-link-type='requirement_to_code'><td><strong>Requirement</strong></td><td><strong>FR-07</strong><br/><small style='color:#999;'>InputValidation</small></td><td><span class='link-type'>Req → to → Code</span></td><td><strong>Class</strong></td><td>LocationInput</td></tr><tr class='trace-row' data-index='85' data-link-type='requirement_to_code'><td><strong>Requirement</strong></td><td><strong>FR-04</strong><br/><small style='color:#999;'>WeatherDataDisplay</small></td><td><span class='link-type'>Req → to → Code</span></td><td><strong>Class</strong></td><td>WeatherDisplay</td></tr><tr class='trace-row' data-index='86' data-link-type='requirement_to_code'><td><strong>Requirement</strong></td><td><strong>UI-03</strong><br/><small style='color:#999;'>WeatherDisplay</small></td><td><span class='link-type'>Req → to → Code</span></td><td><strong>Class</strong></td><td>WeatherDisplay</td></tr><tr class='trace-row' data-index='87' data-link-type='requirement_to_code'><td><strong>Requirement</strong></td><td><strong>FR-06</strong><br/><small style='color:#999;'>APIErrorHandling</small></td><td><span class='link-type'>Req → to → Code</span></td><td><strong>Function</strong></td><td>render_error</td></tr><tr class='trace-row' data-index='88' data-link-type='requirement_to_code'><td><strong>Requirement</strong></td><td><strong>FR-08</strong><br/><small style='color:#999;'>DataFormatting</small></td><td><span class='link-type'>Req → to → Code</span></td><td><strong>Class</strong></td><td>DataFormatter</td></tr><tr class='trace-row' data-index='89' data-link-type='requirement_to_code'><td><strong>Requirement</strong></td><td><strong>FR-03</strong><br/><small style='color:#999;'>CurrentWeatherFetch</small></td><td><span class='link-type'>Req → to → Code</span></td><td><strong>Class</strong></td><td>WeatherAPIClient</td></tr><tr class='trace-row' data-index='90' data-link-type='requirement_to_code'><td><strong>Requirement</strong></td><td><strong>FR-05</strong><br/><small style='color:#999;'>ForecastFetch</small></td><td><span class='link-type'>Req → to → Code</span></td><td><strong>Class</strong></td><td>WeatherAPIClient</td></tr><tr class='trace-row' data-index='91' data-link-type='requirement_to_code'><td><strong>Requirement</strong></td><td><strong>FR-01</strong><br/><small style='color:#999;'>APIKeyConfiguration</small></td><td><span class='link-type'>Req → to → Code</span></td><td><strong>Class</strong></td><td>APIConfiguration</td></tr>
+            </tbody>
+        </table>
+
+        <div id='paginationControls' style='display: flex; justify-content: center; align-items: center; margin: 25px 0; gap: 15px;'><button id='showMoreBtn' onclick='showMoreLinks()' style='background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 1em; font-weight: 600; cursor: pointer;'>📄 Show More Links</button><span id='paginationInfo' style='color: #666;'>Showing <span id='visibleCount'>50</span> of 92</span></div>
+
+        <h2 id="coverage-breakdown">Coverage Breakdown</h2>
+        <div class="aspice-requirements">
+            <!-- Requirements Coverage Breakdown -->
+            <div class="aspice-req-item" onclick="toggleAspiceSection('req-coverage')">
+                <div class="aspice-req-header">
+                    <div style="flex: 1;">
+                        <div class="aspice-req-title">Requirements Coverage <span class="expand-icon" id="icon-req-coverage">▶</span></div>
+                        <div class="aspice-req-desc">14 covered / 0 missing</div>
+                        <div style="margin-top: 10px;">
+                            <span class="stat-value" style="color: #28a745;">100%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="aspice-links-detail" id="links-req-coverage">
+                    <h4 style="color: #28a745; margin-bottom: 10px;">Covered Requirements (14)</h4>
+                    <div style="max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
+                        <div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>FR-01</strong>: APIKeyConfiguration</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>FR-02</strong>: LocationInput</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>FR-03</strong>: CurrentWeatherFetch</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>FR-04</strong>: WeatherDataDisplay</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>FR-05</strong>: ForecastFetch</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>FR-06</strong>: APIErrorHandling</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>FR-07</strong>: InputValidation</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>FR-08</strong>: DataFormatting</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>UI-01</strong>: APIKeyInput</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>UI-02</strong>: LocationInputUI</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>UI-03</strong>: WeatherDisplay</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>ER-01</strong>: InvalidAPIKeyError</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>ER-02</strong>: LocationNotFoundError</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>ER-03</strong>: NetworkError</div>
+                        
+                    </div>
+                    <h4 style="color: #dc3545; margin-bottom: 10px;">Missing Requirements (0)</h4>
+                    <div style="max-height: 200px; overflow-y: auto;">
+                        
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Block Coverage Breakdown -->
+            <div class="aspice-req-item" onclick="toggleAspiceSection('arch-coverage')">
+                <div class="aspice-req-header">
+                    <div style="flex: 1;">
+                        <div class="aspice-req-title">Architecture Block Coverage <span class="expand-icon" id="icon-arch-coverage">▶</span></div>
+                        <div class="aspice-req-desc">6 covered / 0 missing</div>
+                        <div style="margin-top: 10px;">
+                            <span class="stat-value" style="color: #28a745;">100%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="aspice-links-detail" id="links-arch-coverage">
+                    <h4 style="color: #28a745; margin-bottom: 10px;">Covered Architecture Blocks (6)</h4>
+                    <div style="max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
+                        <div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>B1</strong>: APIConfiguration</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>B2</strong>: LocationInput</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>B3</strong>: WeatherAPIClient</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>B4</strong>: DataFormatter</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>B5</strong>: ErrorHandler</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>B6</strong>: WeatherDisplay</div>
+                        
+                    </div>
+                    <h4 style="color: #dc3545; margin-bottom: 10px;">Missing Architecture Blocks (0)</h4>
+                    <div style="max-height: 200px; overflow-y: auto;">
+                        
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design Element Coverage Breakdown -->
+            <div class="aspice-req-item" onclick="toggleAspiceSection('design-coverage')">
+                <div class="aspice-req-header">
+                    <div style="flex: 1;">
+                        <div class="aspice-req-title">Design Element Coverage <span class="expand-icon" id="icon-design-coverage">▶</span></div>
+                        <div class="aspice-req-desc">17 covered / 0 missing</div>
+                        <div style="margin-top: 10px;">
+                            <span class="stat-value" style="color: #28a745;">100%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="aspice-links-detail" id="links-design-coverage">
+                    <h4 style="color: #28a745; margin-bottom: 10px;">Covered Design Elements (17)</h4>
+                    <div style="max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
+                        <div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: APIKeyInput</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: CityNameInput</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: CoordinatesInput</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: LocationData</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: ValidatedAPIKey</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: CurrentWeatherData</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: ForecastData</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: APIError</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: ValidationError</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: FormattedWeatherDisplay</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: ErrorMessage</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interface</strong>: VisualOutput</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interaction</strong>: APIKeyConfigurationFlow</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interaction</strong>: LocationInputValidationFlow</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interaction</strong>: CurrentWeatherRetrievalFlow</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interaction</strong>: ForecastRetrievalFlow</div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Interaction</strong>: NetworkErrorRecoveryFlow</div>
+                        
+                    </div>
+                    <h4 style="color: #dc3545; margin-bottom: 10px;">Missing Design Elements (0)</h4>
+                    <div style="max-height: 200px; overflow-y: auto;">
+                        
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Element Coverage Breakdown -->
+            <div class="aspice-req-item" onclick="toggleAspiceSection('code-coverage')">
+                <div class="aspice-req-header">
+                    <div style="flex: 1;">
+                        <div class="aspice-req-title">Code Element Coverage <span class="expand-icon" id="icon-code-coverage">▶</span></div>
+                        <div class="aspice-req-desc">4 covered / 8 missing</div>
+                        <div style="margin-top: 10px;">
+                            <span class="stat-value" style="color: #28a745;">33%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="aspice-links-detail" id="links-code-coverage">
+                    <h4 style="color: #28a745; margin-bottom: 10px;">Covered Code Elements (4)</h4>
+                    <div style="max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
+                        <div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Class</strong>: LocationInput <small style='color: #666;'>(location_input.py)</small></div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Class</strong>: WeatherAPIClient <small style='color: #666;'>(weather_api_client.py)</small></div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Class</strong>: APIConfiguration <small style='color: #666;'>(api_configuration.py)</small></div><div style='padding: 8px; background: #f8fff8; border-left: 3px solid #28a745; margin-bottom: 5px;'><strong>Class</strong>: ErrorHandler <small style='color: #666;'>(error_handler.py)</small></div>
+                        
+                    </div>
+                    <h4 style="color: #dc3545; margin-bottom: 10px;">Missing Code Elements (8)</h4>
+                    <div style="max-height: 200px; overflow-y: auto;">
+                        <div style='padding: 8px; background: #fff8f8; border-left: 3px solid #dc3545; margin-bottom: 5px;'><strong>Function</strong>: build_location <small style='color: #666;'>(location_input.py)</small></div><div style='padding: 8px; background: #fff8f8; border-left: 3px solid #dc3545; margin-bottom: 5px;'><strong>Class</strong>: WeatherDisplay <small style='color: #666;'>(weather_display.py)</small></div><div style='padding: 8px; background: #fff8f8; border-left: 3px solid #dc3545; margin-bottom: 5px;'><strong>Function</strong>: render_weather <small style='color: #666;'>(weather_display.py)</small></div><div style='padding: 8px; background: #fff8f8; border-left: 3px solid #dc3545; margin-bottom: 5px;'><strong>Function</strong>: render_error <small style='color: #666;'>(weather_display.py)</small></div><div style='padding: 8px; background: #fff8f8; border-left: 3px solid #dc3545; margin-bottom: 5px;'><strong>Class</strong>: DataFormatter <small style='color: #666;'>(data_formatter.py)</small></div><div style='padding: 8px; background: #fff8f8; border-left: 3px solid #dc3545; margin-bottom: 5px;'><strong>Function</strong>: format_weather <small style='color: #666;'>(data_formatter.py)</small></div><div style='padding: 8px; background: #fff8f8; border-left: 3px solid #dc3545; margin-bottom: 5px;'><strong>Function</strong>: fetch_weather <small style='color: #666;'>(weather_api_client.py)</small></div><div style='padding: 8px; background: #fff8f8; border-left: 3px solid #dc3545; margin-bottom: 5px;'><strong>Function</strong>: to_error_message <small style='color: #666;'>(error_handler.py)</small></div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit Test Coverage Breakdown --><div class="aspice-req-item" onclick="toggleAspiceSection('test-coverage')"><div class="aspice-req-header"><div style="flex: 1;"><div class="aspice-req-title">Unit Test Coverage <span class="expand-icon" id="icon-test-coverage">&#9654;</span></div><div class="aspice-req-desc">12 covered / 2 missing</div><div style="margin-top: 10px;"><span class="stat-value" style="color: #27ae60;">86%</span></div></div></div><div class="aspice-links-detail" id="links-test-coverage"><table><tr><th>Requirement</th><th style="text-align:center; width:80px;">Unit Tests</th><th style="text-align:center; width:80px;">Passed</th><th style="text-align:center; width:90px;">Failed (Bug)</th><th style="text-align:center; width:100px;">Excl. (Test Error)</th></tr><tr><td><strong>ER-01</strong><br/><small style='color:#666;'>InvalidAPIKeyError</small></td><td style='text-align:center;'>2</td><td style='text-align:center; color:#27ae60; font-weight:600;'>0</td><td style='text-align:center; color:#c0392b; font-weight:600;'>2</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>ER-02</strong><br/><small style='color:#666;'>LocationNotFoundError</small></td><td style='text-align:center;'>2</td><td style='text-align:center; color:#27ae60; font-weight:600;'>0</td><td style='text-align:center; color:#c0392b; font-weight:600;'>2</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>ER-03</strong><br/><small style='color:#666;'>NetworkError</small></td><td style='text-align:center;'>2</td><td style='text-align:center; color:#27ae60; font-weight:600;'>1</td><td style='text-align:center; color:#c0392b; font-weight:600;'>1</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>FR-01</strong><br/><small style='color:#666;'>APIKeyConfiguration</small></td><td style='text-align:center;'>8</td><td style='text-align:center; color:#27ae60; font-weight:600;'>7</td><td style='text-align:center; color:#c0392b; font-weight:600;'>1</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>FR-02</strong><br/><small style='color:#666;'>LocationInput</small></td><td style='text-align:center;'>3</td><td style='text-align:center; color:#27ae60; font-weight:600;'>3</td><td style='text-align:center; color:#c0392b; font-weight:600;'>&mdash;</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>FR-03</strong><br/><small style='color:#666;'>CurrentWeatherFetch</small></td><td style='text-align:center;'>4</td><td style='text-align:center; color:#27ae60; font-weight:600;'>2</td><td style='text-align:center; color:#c0392b; font-weight:600;'>2</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>FR-04</strong><br/><small style='color:#666;'>WeatherDataDisplay</small></td><td style='text-align:center;'>6</td><td style='text-align:center; color:#27ae60; font-weight:600;'>6</td><td style='text-align:center; color:#c0392b; font-weight:600;'>&mdash;</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>FR-05</strong><br/><small style='color:#666;'>ForecastFetch</small></td><td style='text-align:center;'>1</td><td style='text-align:center; color:#27ae60; font-weight:600;'>0</td><td style='text-align:center; color:#c0392b; font-weight:600;'>1</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>FR-06</strong><br/><small style='color:#666;'>APIErrorHandling</small></td><td style='text-align:center;'>9</td><td style='text-align:center; color:#27ae60; font-weight:600;'>9</td><td style='text-align:center; color:#c0392b; font-weight:600;'>&mdash;</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>FR-07</strong><br/><small style='color:#666;'>InputValidation</small></td><td style='text-align:center;'>16</td><td style='text-align:center; color:#27ae60; font-weight:600;'>15</td><td style='text-align:center; color:#c0392b; font-weight:600;'>&mdash;</td><td style='text-align:center; color:#888;'>1</td></tr><tr><td><strong>FR-08</strong><br/><small style='color:#666;'>DataFormatting</small></td><td style='text-align:center;'>8</td><td style='text-align:center; color:#27ae60; font-weight:600;'>8</td><td style='text-align:center; color:#c0392b; font-weight:600;'>&mdash;</td><td style='text-align:center; color:#888;'>&mdash;</td></tr><tr><td><strong>UI-01</strong><br/><small style='color:#666;'>APIKeyInput</small></td><td style='text-align:center;'>5</td><td style='text-align:center; color:#27ae60; font-weight:600;'>5</td><td style='text-align:center; color:#c0392b; font-weight:600;'>&mdash;</td><td style='text-align:center; color:#888;'>&mdash;</td></tr></table><p style="margin-top:10px; font-size:11px; color:#888;">Excl. = Failed (Test Error). Bug = source code did not satisfy the contract.</p></div></div>
+        </div>
+
+        <div class='section' style='border-left:4px solid #e74c3c; padding:0;'><details><summary style='cursor:pointer; padding:18px 20px; list-style:none; display:flex; align-items:center; justify-content:space-between; border-radius:8px;'><h2 style='color:#e74c3c; margin:0; font-size:1.2em;'>Open Gap Analysis (10)</h2><span class='section-toggle' style='font-size:12px; color:#888; white-space:nowrap; margin-left:12px;'>Click to expand &#9660;</span></summary><div style='padding:0 20px 20px 20px;'><table style='width:100%; border-collapse:collapse;'><thead><tr style='background:#34495e; color:white;'><th style='padding:12px; text-align:left; width:15%;'>Artifact</th><th style='padding:12px; text-align:left; width:12%;'>Layer</th><th style='padding:12px; text-align:left; width:20%;'>Root Cause(s)</th><th style='padding:12px; text-align:center; width:8%;'>Severity</th><th style='padding:12px; text-align:left; width:23%;'>Explanation</th><th style='padding:12px; text-align:left; width:22%;'>Recommended Action</th></tr></thead><tbody><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>build_location</strong><br><small style='color:#888;'>location_input.py</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>Code Element</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Missing Design Element</span><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Annotation Error</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#e74c3c; color:white;'>HIGH</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>No design element in the spec maps to 'build_location'. It may have been implemented without a corresponding design artifact. 'build_location' has no docstring containing a traceability tag (REQ_REF or similar).</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>(1) Add a design element (interaction or interface operation) for this function in the detailed design spec. (2) Add a docstring with REQ_REF: <req-id> to 'build_location' in 'location_input.py'.</td></tr><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>render_weather</strong><br><small style='color:#888;'>weather_display.py</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>Code Element</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Missing Design Element</span><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Annotation Error</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#e74c3c; color:white;'>HIGH</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>No design element in the spec maps to 'render_weather'. It may have been implemented without a corresponding design artifact. 'render_weather' has no docstring containing a traceability tag (REQ_REF or similar).</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>(1) Add a design element (interaction or interface operation) for this function in the detailed design spec. (2) Add a docstring with REQ_REF: <req-id> to 'render_weather' in 'weather_display.py'.</td></tr><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>render_error</strong><br><small style='color:#888;'>weather_display.py</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>Code Element</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Missing Design Element</span><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Annotation Error</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#e74c3c; color:white;'>HIGH</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>No design element in the spec maps to 'render_error'. It may have been implemented without a corresponding design artifact. 'render_error' has no docstring containing a traceability tag (REQ_REF or similar).</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>(1) Add a design element (interaction or interface operation) for this function in the detailed design spec. (2) Add a docstring with REQ_REF: <req-id> to 'render_error' in 'weather_display.py'.</td></tr><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>format_weather</strong><br><small style='color:#888;'>data_formatter.py</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>Code Element</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Missing Design Element</span><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Annotation Error</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#e74c3c; color:white;'>HIGH</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>No design element in the spec maps to 'format_weather'. It may have been implemented without a corresponding design artifact. 'format_weather' has no docstring containing a traceability tag (REQ_REF or similar).</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>(1) Add a design element (interaction or interface operation) for this function in the detailed design spec. (2) Add a docstring with REQ_REF: <req-id> to 'format_weather' in 'data_formatter.py'.</td></tr><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>fetch_weather</strong><br><small style='color:#888;'>weather_api_client.py</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>Code Element</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Missing Design Element</span><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Annotation Error</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#e74c3c; color:white;'>HIGH</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>No design element in the spec maps to 'fetch_weather'. It may have been implemented without a corresponding design artifact. 'fetch_weather' has no docstring containing a traceability tag (REQ_REF or similar).</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>(1) Add a design element (interaction or interface operation) for this function in the detailed design spec. (2) Add a docstring with REQ_REF: <req-id> to 'fetch_weather' in 'weather_api_client.py'.</td></tr><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>to_error_message</strong><br><small style='color:#888;'>error_handler.py</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>Code Element</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Missing Design Element</span><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Annotation Error</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#e74c3c; color:white;'>HIGH</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>No design element in the spec maps to 'to_error_message'. It may have been implemented without a corresponding design artifact. 'to_error_message' has no docstring containing a traceability tag (REQ_REF or similar).</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>(1) Add a design element (interaction or interface operation) for this function in the detailed design spec. (2) Add a docstring with REQ_REF: <req-id> to 'to_error_message' in 'error_handler.py'.</td></tr><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>UI-02</strong><br><small style='color:#888;'>LocationInputUI</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>unit test</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>No Unit Tests</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#f39c12; color:white;'>MEDIUM</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>Requirement UI-02 has no unit tests in the test results.</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>Add unit tests tagged with @pytest.mark.requirement('UI-02').</td></tr><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>UI-03</strong><br><small style='color:#888;'>WeatherDisplay</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>unit test</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>No Unit Tests</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#f39c12; color:white;'>MEDIUM</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>Requirement UI-03 has no unit tests in the test results.</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>Add unit tests tagged with @pytest.mark.requirement('UI-03').</td></tr><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>WeatherDisplay</strong><br><small style='color:#888;'>weather_display.py</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>Code Element</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Below Confidence Threshold</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#3498db; color:white;'>LOW</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>Links for 'WeatherDisplay' exist but are inconclusive — insufficient deterministic evidence to confirm.</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>(1) Strengthen the docstring annotation or add the function to the XML traceability map.</td></tr><tr><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><strong>DataFormatter</strong><br><small style='color:#888;'>data_formatter.py</small></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='background:#ecf0f1; padding:3px 8px; border-radius:4px; font-size:11px;'>Code Element</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top;'><span style='display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#ecf0f1; color:#2c3e50; margin:2px;'>Below Confidence Threshold</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; text-align:center;'><span style='padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold; background:#3498db; color:white;'>LOW</span></td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px; color:#555;'>Links for 'DataFormatter' exist but are inconclusive — insufficient deterministic evidence to confirm.</td><td style='padding:10px; border-bottom:1px solid #ecf0f1; vertical-align:top; font-size:12px;'>(1) Strengthen the docstring annotation or add the function to the XML traceability map.</td></tr></tbody></table></div></details></div>
+
+        <div class="validation-section">
+            <h3>Traceability Health Summary</h3>
+            <ul>
+                <li><strong>Bidirectional Links:</strong> 92 links established across Requirements ↔ Architecture ↔ Design ↔ Code↔ Unit Tests</li>
+                <li><strong>Layer Coverage:</strong> See Coverage Breakdown above for per-layer artifact coverage detail</li>
+                <li style='color: #dc3545;'><strong>Untracked Artifacts (10):</strong> See Open Gap Analysis section above for root cause details and recommended actions.</li>
+            </ul>
+            <p style="margin-top: 20px;"><strong>Overall Traceability Coverage:</strong> <span class="badge badge-confirmed">83%</span></p>
+            <p><strong>Review Status:</strong> Ready for Engineering Approval</p>
+        </div>
+
+        <footer>
+            <p>Generated by UC3 Engineering Agent System</p>
+            <p>Traceability Report | 2026-03-12 13:32:30</p>
+        </footer>
+    </div>
+
+    <script>
+        // Toggle Section
+        function toggleAspiceSection(sectionId) {
+            const linksDiv = document.getElementById('links-' + sectionId);
+            const icon = document.getElementById('icon-' + sectionId);
+            const item = linksDiv ? linksDiv.closest('.aspice-req-item') : null;
+
+            if (linksDiv && linksDiv.classList.contains('visible')) {
+                linksDiv.classList.remove('visible');
+                if (icon) icon.classList.remove('expanded');
+                if (item) item.classList.remove('expanded');
+            } else if (linksDiv) {
+                linksDiv.classList.add('visible');
+                if (icon) icon.classList.add('expanded');
+                if (item) item.classList.add('expanded');
+            }
+        }
+
+        // Sticky Header and Back to Top
+        window.addEventListener('scroll', function() {
+            const stickyHeader = document.getElementById('stickyHeader');
+            const backToTop = document.getElementById('backToTop');
+
+            if (window.scrollY > 200) {
+                if (stickyHeader) stickyHeader.classList.add('visible');
+                if (backToTop) backToTop.classList.add('visible');
+            } else {
+                if (stickyHeader) stickyHeader.classList.remove('visible');
+                if (backToTop) backToTop.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Export to PDF
+        function exportToPDF() {
+            const sections = ['req-arch', 'arch-design', 'design-code', 'req-design', 'req-code', 'req-coverage', 'arch-coverage', 'design-coverage', 'code-coverage'];
+            sections.forEach(sectionId => {
+                const content = document.getElementById('links-' + sectionId);
+                if (content && !content.classList.contains('visible')) {
+                    content.classList.add('visible');
+                }
+            });
+
+            const allTraceRows = document.querySelectorAll('.trace-row');
+            allTraceRows.forEach(row => { row.style.display = ''; });
+
+            setTimeout(() => { window.print(); }, 300);
+        }
+
+        // Pagination
+        let currentPage = 1;
+        const linksPerPage = 50;
+        const allRows = document.querySelectorAll('.trace-row');
+        const totalLinks = allRows.length;
+
+        function initPagination() {
+            updatePagination();
+            updatePaginationInfo();
+        }
+
+        function updatePagination() {
+            const end = currentPage * linksPerPage;
+            allRows.forEach((row, index) => {
+                row.style.display = index < end ? '' : 'none';
+            });
+
+            const showMoreBtn = document.getElementById('showMoreBtn');
+            if (showMoreBtn) {
+                showMoreBtn.style.display = end >= totalLinks ? 'none' : 'inline-block';
+            }
+        }
+
+        function updatePaginationInfo() {
+            const visibleCountElem = document.getElementById('visibleCount');
+            if (visibleCountElem) {
+                visibleCountElem.textContent = Math.min(currentPage * linksPerPage, totalLinks);
+            }
+        }
+
+        function showMoreLinks() {
+            currentPage++;
+            updatePagination();
+            updatePaginationInfo();
+        }
+
+        if (allRows.length > 0) { initPagination(); }
+
+        // Search
+        const searchBox = document.getElementById('searchBox');
+        const traceabilityTable = document.getElementById('traceabilityTable');
+        const searchResultsInfo = document.getElementById('searchResultsInfo');
+
+        if (searchBox && traceabilityTable) {
+            searchBox.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                const rows = traceabilityTable.getElementsByTagName('tr');
+                let visibleCount = 0;
+                let totalRows = 0;
+
+                for (let i = 1; i < rows.length; i++) {
+                    const row = rows[i];
+                    const text = row.textContent.toLowerCase();
+                    totalRows++;
+
+                    if (searchTerm === '' || text.includes(searchTerm)) {
+                        row.style.display = '';
+                        visibleCount++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+
+                if (searchTerm !== '') {
+                    if (searchResultsInfo) {
+                        searchResultsInfo.textContent = 'Showing ' + visibleCount + ' of ' + totalRows + ' links';
+                        searchResultsInfo.style.color = visibleCount === 0 ? '#dc3545' : '#28a745';
+                    }
+                    const paginationControls = document.getElementById('paginationControls');
+                    if (paginationControls) paginationControls.style.display = 'none';
+                } else {
+                    if (searchResultsInfo) searchResultsInfo.textContent = '';
+                    currentPage = 1;
+                    updatePagination();
+                    updatePaginationInfo();
+                    const paginationControls = document.getElementById('paginationControls');
+                    if (paginationControls) paginationControls.style.display = 'flex';
+                }
+            });
+        }
+
+        // Animate progress bars on load
+        window.addEventListener('load', function() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => { bar.style.width = width; }, 100);
+            });
+        });
+
+        // Details toggle — flip chevron text on expand/collapse
+        document.querySelectorAll('details').forEach(function(d) {
+            d.addEventListener('toggle', function() {
+                var span = d.querySelector('summary .section-toggle');
+                if (span) {
+                    span.innerHTML = d.open ? 'Click to collapse &#9650;' : 'Click to expand &#9660;';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

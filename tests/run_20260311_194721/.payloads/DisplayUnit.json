@@ -1,0 +1,96 @@
+{
+  "component_name": "DisplayUnit",
+  "requirements": [
+    {
+      "id": "UI-02",
+      "description": "The system shall display the calculation result to the user."
+    },
+    {
+      "id": "FR-02",
+      "description": "The system shall perform addition between two numeric values."
+    },
+    {
+      "id": "FR-03",
+      "description": "The system shall perform subtraction between two numeric values."
+    },
+    {
+      "id": "FR-04",
+      "description": "The system shall perform multiplication between two numeric values."
+    },
+    {
+      "id": "FR-05",
+      "description": "The system shall perform division between two numeric values and prevent division by zero."
+    },
+    {
+      "id": "ER-01",
+      "description": "The system shall display an error message for invalid operations."
+    }
+  ],
+  "design_contract": {
+    "description": "DisplayUnit receives CalculationResult input and produces VisualOutput. It shall render numeric result only when status='OK', suppress numeric output when status='ERROR', preserve the last valid result until replacement on error status, and present error-oriented output based on the error message path. It formats and renders arithmetic results for display.",
+    "preconditions": "CalculationResult received. For result display, a valid CalculationResult with status='OK' is available. For error presentation, ArithmeticEngine has detected an invalid operation and/or external error presentation is requested. Renderable content prepared before VisualOutput emission.",
+    "postconditions": "Display rendering decision resolved. For status='OK', formatted numeric result is visible to the user and VisualOutput is emitted with display_mode='result'. For error presentation, numeric result rendering is suppressed and error-oriented visual output is produced. User-visible text is updated on display hardware.",
+    "error_handling": "On CalculationResult with status='ERROR', wait for ErrorMessage path and preserve last valid result until replacement. DisplayUnit never renders numeric output for error results. If rendering fails, retry once within 30ms and then fall back to text 'DISPLAY ERROR'."
+  },
+  "methods_to_test": [
+    "render_result",
+    "render_error"
+  ],
+  "signatures": {
+    "render_result": {
+      "signature": "(self, calculation_result: CalculationResultType) -> VisualOutputType | None",
+      "is_property": false
+    },
+    "render_error": {
+      "signature": "(self, error_message: ErrorMessageType | None) -> VisualOutputType",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "CalculationResultType": {
+      "fields": {
+        "result_value": "float",
+        "status": "CalculationStatus",
+        "error_code": "int"
+      },
+      "rules": "Pydantic BaseModel; keyword arguments only; extra='forbid'; frozen=True; result_value must be finite and within [-1e18, 1e18]; error_code in [0, 9999]; status must be CalculationStatus.OK or CalculationStatus.ERROR; error_code must be 0 when status='OK'; error_code must be > 0 when status='ERROR'"
+    },
+    "ErrorMessageType": {
+      "fields": {
+        "message_text": "str",
+        "error_code": "int",
+        "severity": "SeverityLevel"
+      },
+      "rules": "Pydantic BaseModel; keyword arguments only; extra='forbid'; frozen=True; message_text length 1..128; error_code in [1000, 9999]; severity must be 'warning' or 'error'"
+    },
+    "VisualOutputType": {
+      "fields": {
+        "display_text": "str",
+        "display_mode": "DisplayMode",
+        "refresh_time_ms": "int"
+      },
+      "rules": "Pydantic BaseModel; keyword arguments only; extra='forbid'; frozen=True; display_text length 1..128; display_mode must be 'result' or 'error'; refresh_time_ms in [0, 100]"
+    },
+    "CalculationStatus": {
+      "fields": {
+        "OK": "str",
+        "ERROR": "str"
+      },
+      "rules": "Enum values: OK='OK', ERROR='ERROR'"
+    },
+    "SeverityLevel": {
+      "fields": {
+        "WARNING": "str",
+        "ERROR": "str"
+      },
+      "rules": "Enum values: WARNING='warning', ERROR='error'"
+    },
+    "DisplayMode": {
+      "fields": {
+        "RESULT": "str",
+        "ERROR": "str"
+      },
+      "rules": "Enum values: RESULT='result', ERROR='error'"
+    }
+  }
+}

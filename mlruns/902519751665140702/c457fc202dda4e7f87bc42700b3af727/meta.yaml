@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/palve/Downloads/finaltesting/mlruns/902519751665140702/c457fc202dda4e7f87bc42700b3af727/artifacts
+end_time: 1773318291428
+entry_point_name: ''
+experiment_id: '902519751665140702'
+lifecycle_stage: active
+run_id: c457fc202dda4e7f87bc42700b3af727
+run_name: coder-validate-agent
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773318282813
+status: 3
+tags: []
+user_id: palve

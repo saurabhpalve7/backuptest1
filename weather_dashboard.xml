@@ -1,0 +1,190 @@
+<model name="WeatherDashboardAgent">
+
+  <!-- ================= REQUIREMENTS ================= -->
+
+  <requirements>
+
+    <requirement id="FR-01">
+      <name>APIKeyConfiguration</name>
+      <text>The system shall accept and store a user-provided API key for weather service authentication.</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-02">
+      <name>LocationInput</name>
+      <text>The system shall accept location input as either city name or GPS coordinates (latitude/longitude).</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-03">
+      <name>CurrentWeatherFetch</name>
+      <text>The system shall fetch current weather data from the weather API using the provided location and API key.</text>
+      <type>Functional</type>
+      <verifyBy>IntegrationTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-04">
+      <name>WeatherDataDisplay</name>
+      <text>The system shall display temperature, humidity, wind speed, and weather condition for the current weather.</text>
+      <type>Functional</type>
+      <verifyBy>Inspection</verifyBy>
+    </requirement>
+
+    <requirement id="FR-05">
+      <name>ForecastFetch</name>
+      <text>The system shall fetch and display a 5-day weather forecast.</text>
+      <type>Functional</type>
+      <verifyBy>IntegrationTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-06">
+      <name>APIErrorHandling</name>
+      <text>The system shall handle API errors gracefully and provide meaningful error messages to the user.</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-07">
+      <name>InputValidation</name>
+      <text>The system shall validate user inputs (API key format, location data) before making API calls.</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-08">
+      <name>DataFormatting</name>
+      <text>The system shall format weather data with appropriate units and readable text.</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="UI-01">
+      <name>APIKeyInput</name>
+      <text>The system shall provide a user interface for entering and saving the API key.</text>
+      <type>UserInterface</type>
+      <verifyBy>Inspection</verifyBy>
+    </requirement>
+
+    <requirement id="UI-02">
+      <name>LocationInputUI</name>
+      <text>The system shall provide input fields for city name or GPS coordinates.</text>
+      <type>UserInterface</type>
+      <verifyBy>Inspection</verifyBy>
+    </requirement>
+
+    <requirement id="UI-03">
+      <name>WeatherDisplay</name>
+      <text>The system shall display current weather and forecast in a visually appealing format.</text>
+      <type>UserInterface</type>
+      <verifyBy>Inspection</verifyBy>
+    </requirement>
+
+    <requirement id="ER-01">
+      <name>InvalidAPIKeyError</name>
+      <text>The system shall display a clear error message when the API key is invalid or missing.</text>
+      <type>ErrorHandling</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="ER-02">
+      <name>LocationNotFoundError</name>
+      <text>The system shall display a helpful error message when the location is not found.</text>
+      <type>ErrorHandling</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="ER-03">
+      <name>NetworkError</name>
+      <text>The system shall handle network errors and display appropriate retry options.</text>
+      <type>ErrorHandling</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+  </requirements>
+
+  <!-- ================= ARCHITECTURE ================= -->
+
+  <architecture>
+
+    <block id="B1" name="APIConfiguration">
+      <interfaces>
+        <input>APIKeyInput</input>
+        <output>ValidatedAPIKey</output>
+      </interfaces>
+      <allocatedRequirements>FR-01,UI-01</allocatedRequirements>
+    </block>
+
+    <block id="B2" name="LocationInput">
+      <interfaces>
+        <input>CityNameInput</input>
+        <input>CoordinatesInput</input>
+        <output>LocationData</output>
+      </interfaces>
+      <allocatedRequirements>FR-02,FR-07,UI-02</allocatedRequirements>
+    </block>
+
+    <block id="B3" name="WeatherAPIClient">
+      <interfaces>
+        <input>LocationData</input>
+        <input>ValidatedAPIKey</input>
+        <output>CurrentWeatherData</output>
+        <output>ForecastData</output>
+      </interfaces>
+      <allocatedRequirements>FR-03,FR-05,FR-06</allocatedRequirements>
+    </block>
+
+    <block id="B4" name="DataFormatter">
+      <interfaces>
+        <input>CurrentWeatherData</input>
+        <input>ForecastData</input>
+        <output>FormattedWeatherDisplay</output>
+      </interfaces>
+      <allocatedRequirements>FR-04,FR-08</allocatedRequirements>
+    </block>
+
+    <block id="B5" name="ErrorHandler">
+      <interfaces>
+        <input>APIError</input>
+        <input>ValidationError</input>
+        <output>ErrorMessage</output>
+      </interfaces>
+      <allocatedRequirements>ER-01,ER-02,ER-03</allocatedRequirements>
+    </block>
+
+    <block id="B6" name="WeatherDisplay">
+      <interfaces>
+        <input>FormattedWeatherDisplay</input>
+        <input>ErrorMessage</input>
+        <output>VisualOutput</output>
+      </interfaces>
+      <allocatedRequirements>UI-03</allocatedRequirements>
+    </block>
+
+  </architecture>
+
+  <!-- ================= TRACEABILITY ================= -->
+
+  <traceability>
+
+    <map requirement="FR-01" component="APIConfiguration"/>
+    <map requirement="FR-02" component="LocationInput"/>
+    <map requirement="FR-03" component="WeatherAPIClient"/>
+    <map requirement="FR-04" component="DataFormatter"/>
+    <map requirement="FR-05" component="WeatherAPIClient"/>
+    <map requirement="FR-06" component="WeatherAPIClient"/>
+    <map requirement="FR-07" component="LocationInput"/>
+    <map requirement="FR-08" component="DataFormatter"/>
+
+    <map requirement="UI-01" component="APIConfiguration"/>
+    <map requirement="UI-02" component="LocationInput"/>
+    <map requirement="UI-03" component="WeatherDisplay"/>
+
+    <map requirement="ER-01" component="ErrorHandler"/>
+    <map requirement="ER-02" component="ErrorHandler"/>
+    <map requirement="ER-03" component="ErrorHandler"/>
+
+  </traceability>
+
+</model>

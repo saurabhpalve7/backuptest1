@@ -1,0 +1,65 @@
+{
+  "component_name": "ArithmeticEngine",
+  "requirements": [
+    {
+      "id": "FR-02",
+      "description": "The system shall perform addition between two numeric values."
+    },
+    {
+      "id": "FR-03",
+      "description": "The system shall perform subtraction between two numeric values."
+    },
+    {
+      "id": "FR-04",
+      "description": "The system shall perform multiplication between two numeric values."
+    },
+    {
+      "id": "FR-05",
+      "description": "The system shall perform division between two numeric values and prevent division by zero."
+    },
+    {
+      "id": "ER-01",
+      "description": "The system shall display an error message for invalid operations."
+    }
+  ],
+  "design_contract": {
+    "description": "ArithmeticEngine receives a complete OperandPair input, validates finite numeric operands and a supported operator symbol, executes the selected arithmetic operation, and publishes a CalculationResult with deterministic OK/ERROR status and error codes.",
+    "preconditions": "Expression package received from InputHandler. Accept only complete expressions with supported operator symbols; verify finite numeric values; for division operator_symbol='/' and operand_b != 0.0.",
+    "postconditions": "Operation request accepted for execution or rejected with deterministic error code. Result or error status available to DisplayUnit and ErrorHandler. Exactly one output publication path is taken per OperandPair request.",
+    "error_handling": "Set status='ERROR' and deterministic error_code for malformed input or division by zero. For invalid operations output status='ERROR' with code 1001 for divide_by_zero or 1002 for invalid_operator. Division by zero shall never execute numeric division and shall always emit deterministic error_code 1001."
+  },
+  "methods_to_test": [
+    "compute"
+  ],
+  "signatures": {
+    "compute": {
+      "signature": "(self, operand_pair: OperandPairType) -> CalculationResultType",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "OperandPairType": {
+      "fields": {
+        "operand_a": "float",
+        "operand_b": "float",
+        "operator_symbol": "str"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra='forbid', frozen=True; operand_a and operand_b must be finite and within [-1000000000.0, 1000000000.0]; operator_symbol length 1 and one of ['+','-','*','/']."
+    },
+    "CalculationResultType": {
+      "fields": {
+        "result_value": "float",
+        "status": "CalculationStatus",
+        "error_code": "int"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra='forbid', frozen=True; result_value must be finite and within [-1e18, 1e18]; status must be CalculationStatus.OK or CalculationStatus.ERROR; error_code in [0,9999]; error_code must be 0 when status='OK' and > 0 when status='ERROR'."
+    },
+    "CalculationStatus": {
+      "fields": {
+        "OK": "str",
+        "ERROR": "str"
+      },
+      "rules": "Enum values: 'OK', 'ERROR'."
+    }
+  }
+}

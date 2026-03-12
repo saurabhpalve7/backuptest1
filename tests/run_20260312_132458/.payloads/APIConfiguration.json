@@ -1,0 +1,56 @@
+{
+  "component_name": "APIConfiguration",
+  "requirements": [
+    {
+      "id": "FR-01",
+      "description": "The system shall accept and store a user-provided API key for weather service authentication."
+    },
+    {
+      "id": "UI-01",
+      "description": "The system shall provide a user interface for entering and saving the API key."
+    }
+  ],
+  "design_contract": {
+    "description": "Accepts API key input, trims surrounding whitespace, validates that the key is a non-empty alphanumeric string of exactly 64 characters, and on success emits/stores a validated API key for downstream weather API usage.",
+    "preconditions": "User is on configuration view and save action is triggered; API key input is present.",
+    "postconditions": "On success, a validated API key is stored in volatile session memory for current runtime and is available to WeatherAPIClient as ValidatedAPIKey; on failure, no validated output is emitted.",
+    "error_handling": "If validation fails due to length or character-set mismatch, generate ValidationError with code INVALID_API_KEY_FORMAT; if validation exceeds the time budget, raise ValidationError with code API_KEY_VALIDATION_TIMEOUT; do not emit/store validated output when validation fails."
+  },
+  "methods_to_test": [
+    "validate_and_store"
+  ],
+  "signatures": {
+    "validate_and_store": {
+      "signature": "(self, raw_api_key: str, session_store: dict) -> APIKeyData",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "APIKeyInputData": {
+      "fields": {
+        "api_key": "str"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; api_key required; min_length=1"
+    },
+    "APIKeyData": {
+      "fields": {
+        "api_key": "str"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; api_key required; min_length=64; max_length=64"
+    },
+    "ValidationErrorInfo": {
+      "fields": {
+        "code": "str",
+        "message": "str",
+        "details": "Optional[str]"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; code and message required; details optional default None"
+    },
+    "ValidationError": {
+      "fields": {
+        "info": "ValidationErrorInfo"
+      },
+      "rules": "constructed as ValidationError(info: ValidationErrorInfo); exception exposes .info payload"
+    }
+  }
+}

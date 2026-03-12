@@ -1,0 +1,1451 @@
+{
+  "specification_id": "design-WeatherDashboardAgent",
+  "process": "ASPICE SWE.3",
+  "source_xml_path": "/Users/palve/Downloads/finaltesting/weather_dashboard.xml",
+  "source_xml": {
+    "model_name": "WeatherDashboardAgent",
+    "requirements": [
+      {
+        "id": "FR-01",
+        "name": "APIKeyConfiguration",
+        "text": "The system shall accept and store a user-provided API key for weather service authentication.",
+        "type": "Functional",
+        "verifyBy": "UnitTest"
+      },
+      {
+        "id": "FR-02",
+        "name": "LocationInput",
+        "text": "The system shall accept location input as either city name or GPS coordinates (latitude/longitude).",
+        "type": "Functional",
+        "verifyBy": "UnitTest"
+      },
+      {
+        "id": "FR-03",
+        "name": "CurrentWeatherFetch",
+        "text": "The system shall fetch current weather data from the weather API using the provided location and API key.",
+        "type": "Functional",
+        "verifyBy": "IntegrationTest"
+      },
+      {
+        "id": "FR-04",
+        "name": "WeatherDataDisplay",
+        "text": "The system shall display temperature, humidity, wind speed, and weather condition for the current weather.",
+        "type": "Functional",
+        "verifyBy": "Inspection"
+      },
+      {
+        "id": "FR-05",
+        "name": "ForecastFetch",
+        "text": "The system shall fetch and display a 5-day weather forecast.",
+        "type": "Functional",
+        "verifyBy": "IntegrationTest"
+      },
+      {
+        "id": "FR-06",
+        "name": "APIErrorHandling",
+        "text": "The system shall handle API errors gracefully and provide meaningful error messages to the user.",
+        "type": "Functional",
+        "verifyBy": "UnitTest"
+      },
+      {
+        "id": "FR-07",
+        "name": "InputValidation",
+        "text": "The system shall validate user inputs (API key format, location data) before making API calls.",
+        "type": "Functional",
+        "verifyBy": "UnitTest"
+      },
+      {
+        "id": "FR-08",
+        "name": "DataFormatting",
+        "text": "The system shall format weather data with appropriate units and readable text.",
+        "type": "Functional",
+        "verifyBy": "UnitTest"
+      },
+      {
+        "id": "UI-01",
+        "name": "APIKeyInput",
+        "text": "The system shall provide a user interface for entering and saving the API key.",
+        "type": "UserInterface",
+        "verifyBy": "Inspection"
+      },
+      {
+        "id": "UI-02",
+        "name": "LocationInputUI",
+        "text": "The system shall provide input fields for city name or GPS coordinates.",
+        "type": "UserInterface",
+        "verifyBy": "Inspection"
+      },
+      {
+        "id": "UI-03",
+        "name": "WeatherDisplay",
+        "text": "The system shall display current weather and forecast in a visually appealing format.",
+        "type": "UserInterface",
+        "verifyBy": "Inspection"
+      },
+      {
+        "id": "ER-01",
+        "name": "InvalidAPIKeyError",
+        "text": "The system shall display a clear error message when the API key is invalid or missing.",
+        "type": "ErrorHandling",
+        "verifyBy": "UnitTest"
+      },
+      {
+        "id": "ER-02",
+        "name": "LocationNotFoundError",
+        "text": "The system shall display a helpful error message when the location is not found.",
+        "type": "ErrorHandling",
+        "verifyBy": "UnitTest"
+      },
+      {
+        "id": "ER-03",
+        "name": "NetworkError",
+        "text": "The system shall handle network errors and display appropriate retry options.",
+        "type": "ErrorHandling",
+        "verifyBy": "UnitTest"
+      }
+    ],
+    "architecture_blocks": [
+      {
+        "id": "B1",
+        "name": "APIConfiguration",
+        "interfaces": {
+          "input": [
+            "APIKeyInput"
+          ],
+          "output": [
+            "ValidatedAPIKey"
+          ]
+        },
+        "allocatedRequirements": [
+          "FR-01",
+          "UI-01"
+        ]
+      },
+      {
+        "id": "B2",
+        "name": "LocationInput",
+        "interfaces": {
+          "input": [
+            "CityNameInput",
+            "CoordinatesInput"
+          ],
+          "output": [
+            "LocationData"
+          ]
+        },
+        "allocatedRequirements": [
+          "FR-02",
+          "FR-07",
+          "UI-02"
+        ]
+      },
+      {
+        "id": "B3",
+        "name": "WeatherAPIClient",
+        "interfaces": {
+          "input": [
+            "LocationData",
+            "ValidatedAPIKey"
+          ],
+          "output": [
+            "CurrentWeatherData",
+            "ForecastData"
+          ]
+        },
+        "allocatedRequirements": [
+          "FR-03",
+          "FR-05",
+          "FR-06"
+        ]
+      },
+      {
+        "id": "B4",
+        "name": "DataFormatter",
+        "interfaces": {
+          "input": [
+            "CurrentWeatherData",
+            "ForecastData"
+          ],
+          "output": [
+            "FormattedWeatherDisplay"
+          ]
+        },
+        "allocatedRequirements": [
+          "FR-04",
+          "FR-08"
+        ]
+      },
+      {
+        "id": "B5",
+        "name": "ErrorHandler",
+        "interfaces": {
+          "input": [
+            "APIError",
+            "ValidationError"
+          ],
+          "output": [
+            "ErrorMessage"
+          ]
+        },
+        "allocatedRequirements": [
+          "ER-01",
+          "ER-02",
+          "ER-03"
+        ]
+      },
+      {
+        "id": "B6",
+        "name": "WeatherDisplay",
+        "interfaces": {
+          "input": [
+            "FormattedWeatherDisplay",
+            "ErrorMessage"
+          ],
+          "output": [
+            "VisualOutput"
+          ]
+        },
+        "allocatedRequirements": [
+          "UI-03"
+        ]
+      }
+    ],
+    "traceability": [
+      {
+        "requirement": "FR-01",
+        "component": "APIConfiguration"
+      },
+      {
+        "requirement": "FR-02",
+        "component": "LocationInput"
+      },
+      {
+        "requirement": "FR-03",
+        "component": "WeatherAPIClient"
+      },
+      {
+        "requirement": "FR-04",
+        "component": "DataFormatter"
+      },
+      {
+        "requirement": "FR-05",
+        "component": "WeatherAPIClient"
+      },
+      {
+        "requirement": "FR-06",
+        "component": "WeatherAPIClient"
+      },
+      {
+        "requirement": "FR-07",
+        "component": "LocationInput"
+      },
+      {
+        "requirement": "FR-08",
+        "component": "DataFormatter"
+      },
+      {
+        "requirement": "UI-01",
+        "component": "APIConfiguration"
+      },
+      {
+        "requirement": "UI-02",
+        "component": "LocationInput"
+      },
+      {
+        "requirement": "UI-03",
+        "component": "WeatherDisplay"
+      },
+      {
+        "requirement": "ER-01",
+        "component": "ErrorHandler"
+      },
+      {
+        "requirement": "ER-02",
+        "component": "ErrorHandler"
+      },
+      {
+        "requirement": "ER-03",
+        "component": "ErrorHandler"
+      }
+    ]
+  },
+  "static_aspects": {
+    "interfaces": [
+      {
+        "component": "APIConfiguration",
+        "interface_name": "APIKeyInput",
+        "direction": "input",
+        "data_type": "APIKeyString",
+        "parameters": {
+          "api_key": "string"
+        },
+        "input_range": "exactly 64 characters",
+        "input_unit": "characters",
+        "validation_rules": "Must be a non-empty hexadecimal or alphanumeric string of exactly 64 characters; leading and trailing whitespace shall be trimmed before validation; values shorter or longer than 64 characters shall be rejected.",
+        "error_handling": "Generate ValidationError with code INVALID_API_KEY_FORMAT and route to ErrorHandler.",
+        "preconditions": "User is on configuration view and save action is triggered.",
+        "postconditions": "A validated API key is stored in volatile session memory for current runtime.",
+        "performance_constraints": "Validation and storage shall complete in < 20ms."
+      },
+      {
+        "component": "APIConfiguration",
+        "interface_name": "ValidatedAPIKey",
+        "direction": "output",
+        "data_type": "APIKeyString",
+        "parameters": {
+          "api_key": "string"
+        },
+        "input_range": "exactly 64 characters",
+        "input_unit": "characters",
+        "validation_rules": "Output only after successful exact-length validation and character-set validation.",
+        "error_handling": "Do not emit output when validation fails; emit ValidationError instead.",
+        "preconditions": "APIKeyInput validation passed.",
+        "postconditions": "ValidatedAPIKey is available to WeatherAPIClient.",
+        "performance_constraints": "Output publication shall complete in < 10ms after validation."
+      },
+      {
+        "component": "LocationInput",
+        "interface_name": "CityNameInput",
+        "direction": "input",
+        "data_type": "CityNameString",
+        "parameters": {
+          "city_name": "string"
+        },
+        "input_range": "1..100 characters",
+        "input_unit": "characters",
+        "validation_rules": "Must contain printable UTF-8 text excluding control characters; after trimming, length shall remain 1..100; accepted pattern is letters, spaces, hyphen, apostrophe, and period.",
+        "error_handling": "Generate ValidationError with code INVALID_CITY_NAME when pattern or length check fails.",
+        "preconditions": "City name mode is selected in UI.",
+        "postconditions": "Normalized city name is stored for location resolution.",
+        "performance_constraints": "Validation shall complete in < 15ms."
+      },
+      {
+        "component": "LocationInput",
+        "interface_name": "CoordinatesInput",
+        "direction": "input",
+        "data_type": "Coordinates",
+        "parameters": {
+          "latitude": "float",
+          "longitude": "float"
+        },
+        "input_range": "latitude -90.0..90.0, longitude -180.0..180.0",
+        "input_unit": "degrees",
+        "validation_rules": "Latitude and longitude shall both be present and numeric; latitude must be within -90.0..90.0 inclusive and longitude within -180.0..180.0 inclusive.",
+        "error_handling": "Generate ValidationError with code INVALID_COORDINATES when any range or type check fails.",
+        "preconditions": "Coordinates mode is selected in UI.",
+        "postconditions": "Validated coordinate pair is available for location packaging.",
+        "performance_constraints": "Validation shall complete in < 15ms."
+      },
+      {
+        "component": "LocationInput",
+        "interface_name": "LocationData",
+        "direction": "output",
+        "data_type": "LocationData",
+        "parameters": {
+          "mode": "string",
+          "city_name": "string",
+          "coordinates": "object"
+        },
+        "input_range": "mode in {city,coordinates}",
+        "input_unit": "not_applicable",
+        "validation_rules": "Exactly one source shall be valid: city_name for mode city or coordinates for mode coordinates.",
+        "error_handling": "Do not emit output if both sources are absent or both are simultaneously active; emit ValidationError with code LOCATION_MODE_CONFLICT.",
+        "preconditions": "At least one location input passed validation.",
+        "postconditions": "LocationData is available to WeatherAPIClient.",
+        "performance_constraints": "Packaging and publication shall complete in < 10ms."
+      },
+      {
+        "component": "WeatherAPIClient",
+        "interface_name": "LocationData",
+        "direction": "input",
+        "data_type": "LocationData",
+        "parameters": {
+          "mode": "string",
+          "city_name": "string",
+          "coordinates": "object"
+        },
+        "input_range": "validated city string or validated coordinate pair",
+        "input_unit": "not_applicable",
+        "validation_rules": "Input must already satisfy LocationData constraints and must not be null.",
+        "error_handling": "Generate APIError with code INVALID_LOCATION_PAYLOAD if payload is malformed at call time.",
+        "preconditions": "LocationInput emitted a validated LocationData object.",
+        "postconditions": "LocationData is used to build weather API request path and query.",
+        "performance_constraints": "Request payload generation shall complete in < 20ms."
+      },
+      {
+        "component": "WeatherAPIClient",
+        "interface_name": "ValidatedAPIKey",
+        "direction": "input",
+        "data_type": "APIKeyString",
+        "parameters": {
+          "api_key": "string"
+        },
+        "input_range": "exactly 64 characters",
+        "input_unit": "characters",
+        "validation_rules": "Input must be present and previously validated to exact length 64.",
+        "error_handling": "Generate APIError with code MISSING_API_KEY if absent or INVALID_API_KEY_FORMAT if malformed.",
+        "preconditions": "APIConfiguration emitted a validated key.",
+        "postconditions": "API key is attached to outbound API request authorization parameter.",
+        "performance_constraints": "Authorization parameter assembly shall complete in < 10ms."
+      },
+      {
+        "component": "WeatherAPIClient",
+        "interface_name": "CurrentWeatherData",
+        "direction": "output",
+        "data_type": "CurrentWeatherData",
+        "parameters": {
+          "temperature_c": "float",
+          "humidity_percent": "int",
+          "wind_speed_mps": "float",
+          "condition_text": "string",
+          "observation_timestamp_ms": "int"
+        },
+        "input_range": "temperature_c -100.0..100.0, humidity_percent 0..100, wind_speed_mps 0.0..100.0, condition_text 1..64 characters, observation_timestamp_ms 0..9223372036854775807",
+        "input_unit": "mixed",
+        "validation_rules": "Output shall only contain normalized SI-compatible values and non-empty condition text.",
+        "error_handling": "If API response parsing fails, emit APIError with code CURRENT_WEATHER_PARSE_ERROR.",
+        "preconditions": "Weather API returned HTTP 200 and payload schema matched expected structure.",
+        "postconditions": "CurrentWeatherData is available to DataFormatter.",
+        "performance_constraints": "Fetch, parse, and publish shall complete in < 800ms under nominal network conditions."
+      },
+      {
+        "component": "WeatherAPIClient",
+        "interface_name": "ForecastData",
+        "direction": "output",
+        "data_type": "ForecastData",
+        "parameters": {
+          "days": "array"
+        },
+        "input_range": "array length exactly 5",
+        "input_unit": "days",
+        "validation_rules": "Output shall contain exactly 5 forecast entries, each with date, min/max temperature, humidity, wind speed, and condition text.",
+        "error_handling": "If API response parsing fails, emit APIError with code FORECAST_PARSE_ERROR.",
+        "preconditions": "Forecast API returned HTTP 200 and payload schema matched expected structure.",
+        "postconditions": "ForecastData is available to DataFormatter.",
+        "performance_constraints": "Fetch, parse, and publish shall complete in < 1000ms under nominal network conditions."
+      },
+      {
+        "component": "DataFormatter",
+        "interface_name": "CurrentWeatherData",
+        "direction": "input",
+        "data_type": "CurrentWeatherData",
+        "parameters": {
+          "temperature_c": "float",
+          "humidity_percent": "int",
+          "wind_speed_mps": "float",
+          "condition_text": "string",
+          "observation_timestamp_ms": "int"
+        },
+        "input_range": "as defined by CurrentWeatherData",
+        "input_unit": "mixed",
+        "validation_rules": "Input must contain all mandatory fields and values within declared ranges.",
+        "error_handling": "Generate APIError with code INVALID_CURRENT_WEATHER_DATA if mandatory fields are missing.",
+        "preconditions": "WeatherAPIClient emitted CurrentWeatherData.",
+        "postconditions": "Current weather values are available for formatting.",
+        "performance_constraints": "Input validation shall complete in < 10ms."
+      },
+      {
+        "component": "DataFormatter",
+        "interface_name": "ForecastData",
+        "direction": "input",
+        "data_type": "ForecastData",
+        "parameters": {
+          "days": "array"
+        },
+        "input_range": "array length exactly 5",
+        "input_unit": "days",
+        "validation_rules": "Each forecast entry shall satisfy ForecastDay constraints before formatting.",
+        "error_handling": "Generate APIError with code INVALID_FORECAST_DATA if array length differs from 5 or entries are malformed.",
+        "preconditions": "WeatherAPIClient emitted ForecastData.",
+        "postconditions": "Forecast values are available for formatting.",
+        "performance_constraints": "Input validation shall complete in < 15ms."
+      },
+      {
+        "component": "DataFormatter",
+        "interface_name": "FormattedWeatherDisplay",
+        "direction": "output",
+        "data_type": "FormattedWeatherDisplay",
+        "parameters": {
+          "current_summary": "string",
+          "forecast_summaries": "array",
+          "units": "object"
+        },
+        "input_range": "current_summary 1..256 characters, forecast_summaries array length 5",
+        "input_unit": "text",
+        "validation_rules": "Temperature shall be rendered in °C, humidity in %, and wind speed in m/s; strings shall be human-readable and non-empty.",
+        "error_handling": "If formatting fails, emit APIError with code DISPLAY_FORMAT_ERROR.",
+        "preconditions": "CurrentWeatherData or ForecastData is available and valid.",
+        "postconditions": "FormattedWeatherDisplay is available to WeatherDisplay.",
+        "performance_constraints": "Formatting shall complete in < 30ms."
+      },
+      {
+        "component": "ErrorHandler",
+        "interface_name": "APIError",
+        "direction": "input",
+        "data_type": "APIError",
+        "parameters": {
+          "code": "string",
+          "message": "string",
+          "retryable": "int",
+          "source_component": "string"
+        },
+        "input_range": "code 1..64 characters, message 1..256 characters, retryable 0..1",
+        "input_unit": "not_applicable",
+        "validation_rules": "Error code and source component shall be non-empty; retryable shall be encoded as 0 or 1.",
+        "error_handling": "If malformed, substitute code INTERNAL_ERROR and preserve raw message text where possible.",
+        "preconditions": "An upstream component detected an API or parsing fault.",
+        "postconditions": "Error is normalized for user presentation.",
+        "performance_constraints": "Normalization shall complete in < 10ms."
+      },
+      {
+        "component": "ErrorHandler",
+        "interface_name": "ValidationError",
+        "direction": "input",
+        "data_type": "ValidationError",
+        "parameters": {
+          "code": "string",
+          "message": "string",
+          "field_name": "string"
+        },
+        "input_range": "code 1..64 characters, message 1..256 characters, field_name 1..64 characters",
+        "input_unit": "not_applicable",
+        "validation_rules": "Field name, code, and message shall all be present and non-empty.",
+        "error_handling": "If malformed, substitute code INVALID_INPUT and field_name unknown.",
+        "preconditions": "APIConfiguration or LocationInput detected invalid input.",
+        "postconditions": "Validation error is normalized for user presentation.",
+        "performance_constraints": "Normalization shall complete in < 10ms."
+      },
+      {
+        "component": "ErrorHandler",
+        "interface_name": "ErrorMessage",
+        "direction": "output",
+        "data_type": "ErrorMessage",
+        "parameters": {
+          "title": "string",
+          "detail": "string",
+          "retry_available": "int"
+        },
+        "input_range": "title 1..64 characters, detail 1..256 characters, retry_available 0..1",
+        "input_unit": "text",
+        "validation_rules": "Output message shall be user-readable and mapped from a known APIError or ValidationError code.",
+        "error_handling": "If no mapping exists, output generic title Error and detail An unexpected error occurred.",
+        "preconditions": "A normalized error object is available.",
+        "postconditions": "ErrorMessage is available to WeatherDisplay.",
+        "performance_constraints": "Message generation shall complete in < 10ms."
+      },
+      {
+        "component": "WeatherDisplay",
+        "interface_name": "FormattedWeatherDisplay",
+        "direction": "input",
+        "data_type": "FormattedWeatherDisplay",
+        "parameters": {
+          "current_summary": "string",
+          "forecast_summaries": "array",
+          "units": "object"
+        },
+        "input_range": "non-empty summary text and 5 forecast summaries",
+        "input_unit": "text",
+        "validation_rules": "Input shall contain current summary and exactly 5 forecast summaries before rendering.",
+        "error_handling": "If invalid, request ErrorHandler output with code DISPLAY_INPUT_INVALID.",
+        "preconditions": "DataFormatter emitted valid formatted output.",
+        "postconditions": "Weather content is prepared for visual rendering.",
+        "performance_constraints": "View-model binding shall complete in < 20ms."
+      },
+      {
+        "component": "WeatherDisplay",
+        "interface_name": "ErrorMessage",
+        "direction": "input",
+        "data_type": "ErrorMessage",
+        "parameters": {
+          "title": "string",
+          "detail": "string",
+          "retry_available": "int"
+        },
+        "input_range": "title 1..64 characters, detail 1..256 characters, retry_available 0..1",
+        "input_unit": "text",
+        "validation_rules": "ErrorMessage must be non-empty and mapped to user-displayable text.",
+        "error_handling": "If invalid, render generic fallback error text.",
+        "preconditions": "ErrorHandler emitted an ErrorMessage.",
+        "postconditions": "Error content is prepared for visual rendering.",
+        "performance_constraints": "Error binding shall complete in < 20ms."
+      },
+      {
+        "component": "WeatherDisplay",
+        "interface_name": "VisualOutput",
+        "direction": "output",
+        "data_type": "VisualOutput",
+        "parameters": {
+          "screen_state": "string",
+          "primary_text": "string",
+          "secondary_items": "array"
+        },
+        "input_range": "screen_state in {weather,error,loading,idle}",
+        "input_unit": "ui_state",
+        "validation_rules": "Rendered state shall match available content source; weather state requires formatted weather data, error state requires error message.",
+        "error_handling": "On rendering fault, fallback to screen_state error with generic primary_text.",
+        "preconditions": "A valid weather display object or error message is available.",
+        "postconditions": "User-visible dashboard output is updated.",
+        "performance_constraints": "Final render commit shall complete in < 50ms."
+      }
+    ],
+    "data_types": [
+      {
+        "name": "APIKeyString",
+        "type": "string",
+        "fields": {},
+        "range": "exactly 64 characters",
+        "unit": "characters",
+        "constraints": "Allowed characters: A-Z, a-z, 0-9; length must equal 64."
+      },
+      {
+        "name": "CityNameString",
+        "type": "string",
+        "fields": {},
+        "range": "1..100 characters",
+        "unit": "characters",
+        "constraints": "Printable UTF-8 text without control characters."
+      },
+      {
+        "name": "Coordinates",
+        "type": "object",
+        "fields": {
+          "latitude": "float",
+          "longitude": "float"
+        },
+        "range": "latitude -90.0..90.0, longitude -180.0..180.0",
+        "unit": "degrees",
+        "constraints": "Both fields required."
+      },
+      {
+        "name": "LocationData",
+        "type": "object",
+        "fields": {
+          "mode": "string",
+          "city_name": "string",
+          "coordinates": "object"
+        },
+        "range": "mode values city or coordinates",
+        "unit": "not_applicable",
+        "constraints": "If mode is city then city_name required and coordinates omitted; if mode is coordinates then coordinates required and city_name empty string."
+      },
+      {
+        "name": "CurrentWeatherData",
+        "type": "object",
+        "fields": {
+          "temperature_c": "float",
+          "humidity_percent": "int",
+          "wind_speed_mps": "float",
+          "condition_text": "string",
+          "observation_timestamp_ms": "int"
+        },
+        "range": "temperature_c -100.0..100.0, humidity_percent 0..100, wind_speed_mps 0.0..100.0, condition_text 1..64 characters, observation_timestamp_ms 0..9223372036854775807",
+        "unit": "mixed",
+        "constraints": "All fields required; timestamp is milliseconds since epoch."
+      },
+      {
+        "name": "ForecastDay",
+        "type": "object",
+        "fields": {
+          "date_iso": "string",
+          "min_temperature_c": "float",
+          "max_temperature_c": "float",
+          "humidity_percent": "int",
+          "wind_speed_mps": "float",
+          "condition_text": "string"
+        },
+        "range": "date_iso exactly 10 characters, min_temperature_c -100.0..100.0, max_temperature_c -100.0..100.0, humidity_percent 0..100, wind_speed_mps 0.0..100.0, condition_text 1..64 characters",
+        "unit": "mixed",
+        "constraints": "max_temperature_c shall be greater than or equal to min_temperature_c."
+      },
+      {
+        "name": "ForecastData",
+        "type": "object",
+        "fields": {
+          "days": "array"
+        },
+        "range": "days array length exactly 5",
+        "unit": "days",
+        "constraints": "Each array element shall satisfy ForecastDay."
+      },
+      {
+        "name": "FormattedWeatherDisplay",
+        "type": "object",
+        "fields": {
+          "current_summary": "string",
+          "forecast_summaries": "array",
+          "units": "object"
+        },
+        "range": "current_summary 1..256 characters, forecast_summaries array length exactly 5",
+        "unit": "text",
+        "constraints": "units object shall contain temperature_unit, humidity_unit, and wind_speed_unit strings."
+      },
+      {
+        "name": "APIError",
+        "type": "object",
+        "fields": {
+          "code": "string",
+          "message": "string",
+          "retryable": "int",
+          "source_component": "string"
+        },
+        "range": "code 1..64 characters, message 1..256 characters, retryable 0..1, source_component 1..64 characters",
+        "unit": "not_applicable",
+        "constraints": "retryable uses 0 for false and 1 for true."
+      },
+      {
+        "name": "ValidationError",
+        "type": "object",
+        "fields": {
+          "code": "string",
+          "message": "string",
+          "field_name": "string"
+        },
+        "range": "code 1..64 characters, message 1..256 characters, field_name 1..64 characters",
+        "unit": "not_applicable",
+        "constraints": "All fields required."
+      },
+      {
+        "name": "ErrorMessage",
+        "type": "object",
+        "fields": {
+          "title": "string",
+          "detail": "string",
+          "retry_available": "int"
+        },
+        "range": "title 1..64 characters, detail 1..256 characters, retry_available 0..1",
+        "unit": "text",
+        "constraints": "retry_available uses 0 for false and 1 for true."
+      },
+      {
+        "name": "VisualOutput",
+        "type": "object",
+        "fields": {
+          "screen_state": "string",
+          "primary_text": "string",
+          "secondary_items": "array"
+        },
+        "range": "screen_state values weather,error,loading,idle; primary_text 1..256 characters; secondary_items array length 0..10",
+        "unit": "ui_state",
+        "constraints": "secondary_items shall contain display-ready strings only."
+      }
+    ]
+  },
+  "dynamic_aspects": {
+    "interactions": [
+      {
+        "name": "APIKeyConfigurationFlow",
+        "type": "sequence",
+        "participants": [
+          "APIConfiguration",
+          "WeatherAPIClient",
+          "ErrorHandler",
+          "WeatherDisplay"
+        ],
+        "description": "Covers FR-01, UI-01, ER-01, and FR-07 by accepting a user API key, validating it, storing it, and presenting an error when invalid.",
+        "message_flow": [
+          "User enters api_key into APIConfiguration.APIKeyInput.",
+          "APIConfiguration validates api_key length equals 64 characters and allowed character set.",
+          "On success APIConfiguration emits ValidatedAPIKey to WeatherAPIClient.",
+          "On failure APIConfiguration emits ValidationError to ErrorHandler.",
+          "ErrorHandler maps ValidationError to ErrorMessage with title Invalid API Key.",
+          "WeatherDisplay renders ErrorMessage as VisualOutput with screen_state error."
+        ],
+        "timing_constraints": "Validation < 20ms; error message generation < 10ms; error render < 50ms.",
+        "error_handling": "Invalid or missing key shall produce clear user-visible text and no API request shall be initiated.",
+        "preconditions": "Configuration screen is active.",
+        "postconditions": "Validated key is available for API usage or user sees API key error."
+      },
+      {
+        "name": "LocationInputValidationFlow",
+        "type": "sequence",
+        "participants": [
+          "LocationInput",
+          "WeatherAPIClient",
+          "ErrorHandler",
+          "WeatherDisplay"
+        ],
+        "description": "Covers FR-02, FR-07, UI-02, and ER-02 by accepting city or coordinate input, validating it, and creating location payload or location-related error feedback.",
+        "message_flow": [
+          "User enters CityNameInput or CoordinatesInput into LocationInput.",
+          "LocationInput validates the selected mode and checks ranges or allowed pattern.",
+          "On success LocationInput emits LocationData to WeatherAPIClient.",
+          "On failure LocationInput emits ValidationError to ErrorHandler.",
+          "ErrorHandler maps location-related validation failure to ErrorMessage.",
+          "WeatherDisplay renders ErrorMessage as VisualOutput with screen_state error."
+        ],
+        "timing_constraints": "Location validation < 15ms; packaging < 10ms; error render < 50ms.",
+        "error_handling": "Malformed city names or out-of-range coordinates shall block API invocation and display a helpful message.",
+        "preconditions": "Location entry screen is active.",
+        "postconditions": "Validated LocationData is available or user sees a location input error."
+      },
+      {
+        "name": "CurrentWeatherRetrievalFlow",
+        "type": "sequence",
+        "participants": [
+          "APIConfiguration",
+          "LocationInput",
+          "WeatherAPIClient",
+          "DataFormatter",
+          "WeatherDisplay",
+          "ErrorHandler"
+        ],
+        "description": "Covers FR-03, FR-04, FR-06, FR-08, and UI-03 by requesting current weather, formatting the result, and rendering it or rendering an API error.",
+        "message_flow": [
+          "WeatherAPIClient receives ValidatedAPIKey from APIConfiguration and LocationData from LocationInput.",
+          "WeatherAPIClient sends current weather request to external weather service using API key and location.",
+          "WeatherAPIClient parses successful response and emits CurrentWeatherData to DataFormatter.",
+          "DataFormatter formats temperature, humidity, wind speed, and condition text into FormattedWeatherDisplay.",
+          "WeatherDisplay renders FormattedWeatherDisplay as VisualOutput with screen_state weather.",
+          "If the API call fails or parsing fails, WeatherAPIClient emits APIError to ErrorHandler.",
+          "ErrorHandler converts APIError to ErrorMessage and WeatherDisplay renders the error view."
+        ],
+        "timing_constraints": "API request and parse < 800ms nominal; formatting < 30ms; render < 50ms; total visible update < 900ms nominal.",
+        "error_handling": "HTTP errors, invalid key responses, and parsing failures shall produce a meaningful message and suppress stale successful data for that request cycle.",
+        "preconditions": "ValidatedAPIKey and LocationData are both available.",
+        "postconditions": "User sees current weather or a clear API-related error message."
+      },
+      {
+        "name": "ForecastRetrievalFlow",
+        "type": "sequence",
+        "participants": [
+          "APIConfiguration",
+          "LocationInput",
+          "WeatherAPIClient",
+          "DataFormatter",
+          "WeatherDisplay",
+          "ErrorHandler"
+        ],
+        "description": "Covers FR-05, FR-08, UI-03, and FR-06 by requesting a 5-day forecast, formatting it, and rendering it or rendering an API error.",
+        "message_flow": [
+          "WeatherAPIClient receives ValidatedAPIKey and LocationData.",
+          "WeatherAPIClient sends forecast request to external weather service.",
+          "WeatherAPIClient parses successful response and emits ForecastData containing exactly 5 forecast entries to DataFormatter.",
+          "DataFormatter formats 5 forecast entries into human-readable forecast_summaries within FormattedWeatherDisplay.",
+          "WeatherDisplay renders the forecast entries in the weather dashboard.",
+          "If the API call fails or parsing fails, WeatherAPIClient emits APIError to ErrorHandler.",
+          "ErrorHandler converts APIError to ErrorMessage and WeatherDisplay renders retry-capable error view when retryable equals 1."
+        ],
+        "timing_constraints": "Forecast request and parse < 1000ms nominal; formatting < 30ms; render < 50ms; total visible update < 1100ms nominal.",
+        "error_handling": "Network or service failures shall display retry options when retryable is true.",
+        "preconditions": "ValidatedAPIKey and LocationData are both available.",
+        "postconditions": "User sees 5-day forecast or a clear forecast retrieval error."
+      },
+      {
+        "name": "NetworkErrorRecoveryFlow",
+        "type": "sequence",
+        "participants": [
+          "WeatherAPIClient",
+          "ErrorHandler",
+          "WeatherDisplay"
+        ],
+        "description": "Covers ER-03 and FR-06 by processing network failures into retry-capable user feedback.",
+        "message_flow": [
+          "WeatherAPIClient detects transport timeout, DNS failure, or connection reset while calling weather service.",
+          "WeatherAPIClient emits APIError with code NETWORK_ERROR and retryable 1 to ErrorHandler.",
+          "ErrorHandler maps the error to ErrorMessage containing retry guidance.",
+          "WeatherDisplay renders ErrorMessage with retry option in VisualOutput."
+        ],
+        "timing_constraints": "Error normalization < 10ms; error render < 50ms after failure detection.",
+        "error_handling": "The failed transaction shall terminate deterministically without partial weather display updates.",
+        "preconditions": "An outbound API request is active.",
+        "postconditions": "User is informed of network failure and can retry."
+      }
+    ],
+    "state_transitions": [
+      {
+        "component": "APIConfiguration",
+        "states": [
+          {
+            "name": "Idle",
+            "meaning": "Waiting for API key entry."
+          },
+          {
+            "name": "Validating",
+            "meaning": "Checking API key length and format."
+          },
+          {
+            "name": "Configured",
+            "meaning": "Validated API key is available for use."
+          },
+          {
+            "name": "ValidationFailed",
+            "meaning": "Entered API key did not satisfy format constraints."
+          }
+        ],
+        "transitions": [
+          {
+            "from": "Idle",
+            "to": "Validating",
+            "trigger": "APIKeyInput received",
+            "action": "Validate api_key",
+            "condition": "api_key present",
+            "timeout": "20ms"
+          },
+          {
+            "from": "Validating",
+            "to": "Configured",
+            "trigger": "Validation passed",
+            "action": "Emit ValidatedAPIKey",
+            "condition": "length equals 64 and charset valid",
+            "timeout": "10ms"
+          },
+          {
+            "from": "Validating",
+            "to": "ValidationFailed",
+            "trigger": "Validation failed",
+            "action": "Emit ValidationError",
+            "condition": "length not equal 64 or charset invalid",
+            "timeout": "10ms"
+          },
+          {
+            "from": "ValidationFailed",
+            "to": "Validating",
+            "trigger": "User resubmits API key",
+            "action": "Re-validate api_key",
+            "condition": "new input received",
+            "timeout": "20ms"
+          }
+        ]
+      },
+      {
+        "component": "LocationInput",
+        "states": [
+          {
+            "name": "Idle",
+            "meaning": "Waiting for city or coordinate input."
+          },
+          {
+            "name": "Collecting",
+            "meaning": "User is editing location fields."
+          },
+          {
+            "name": "Validating",
+            "meaning": "Checking city text or coordinate ranges."
+          },
+          {
+            "name": "Ready",
+            "meaning": "Validated LocationData is available."
+          },
+          {
+            "name": "ValidationFailed",
+            "meaning": "Location input is invalid."
+          }
+        ],
+        "transitions": [
+          {
+            "from": "Idle",
+            "to": "Collecting",
+            "trigger": "Location field focused",
+            "action": "Accept user input",
+            "condition": "UI active",
+            "timeout": "5ms"
+          },
+          {
+            "from": "Collecting",
+            "to": "Validating",
+            "trigger": "Submit location",
+            "action": "Validate selected mode input",
+            "condition": "city or coordinates entered",
+            "timeout": "15ms"
+          },
+          {
+            "from": "Validating",
+            "to": "Ready",
+            "trigger": "Validation passed",
+            "action": "Emit LocationData",
+            "condition": "exactly one valid mode selected",
+            "timeout": "10ms"
+          },
+          {
+            "from": "Validating",
+            "to": "ValidationFailed",
+            "trigger": "Validation failed",
+            "action": "Emit ValidationError",
+            "condition": "pattern or range error or mode conflict",
+            "timeout": "10ms"
+          },
+          {
+            "from": "ValidationFailed",
+            "to": "Collecting",
+            "trigger": "User edits input",
+            "action": "Update fields",
+            "condition": "new input available",
+            "timeout": "5ms"
+          }
+        ]
+      },
+      {
+        "component": "WeatherAPIClient",
+        "states": [
+          {
+            "name": "Idle",
+            "meaning": "Waiting for validated key and location."
+          },
+          {
+            "name": "PreparingRequest",
+            "meaning": "Building request parameters."
+          },
+          {
+            "name": "FetchingCurrentWeather",
+            "meaning": "Calling API for current weather."
+          },
+          {
+            "name": "FetchingForecast",
+            "meaning": "Calling API for forecast."
+          },
+          {
+            "name": "ParsingResponse",
+            "meaning": "Transforming API payload into internal objects."
+          },
+          {
+            "name": "Completed",
+            "meaning": "Current weather and/or forecast data emitted."
+          },
+          {
+            "name": "Error",
+            "meaning": "API or parsing failure detected."
+          }
+        ],
+        "transitions": [
+          {
+            "from": "Idle",
+            "to": "PreparingRequest",
+            "trigger": "ValidatedAPIKey and LocationData available",
+            "action": "Build request",
+            "condition": "both inputs non-null",
+            "timeout": "20ms"
+          },
+          {
+            "from": "PreparingRequest",
+            "to": "FetchingCurrentWeather",
+            "trigger": "Current weather operation started",
+            "action": "Send current weather request",
+            "condition": "request payload valid",
+            "timeout": "800ms"
+          },
+          {
+            "from": "PreparingRequest",
+            "to": "FetchingForecast",
+            "trigger": "Forecast operation started",
+            "action": "Send forecast request",
+            "condition": "request payload valid",
+            "timeout": "1000ms"
+          },
+          {
+            "from": "FetchingCurrentWeather",
+            "to": "ParsingResponse",
+            "trigger": "HTTP 200 current weather response",
+            "action": "Parse current weather payload",
+            "condition": "response body received",
+            "timeout": "50ms"
+          },
+          {
+            "from": "FetchingForecast",
+            "to": "ParsingResponse",
+            "trigger": "HTTP 200 forecast response",
+            "action": "Parse forecast payload",
+            "condition": "response body received",
+            "timeout": "50ms"
+          },
+          {
+            "from": "ParsingResponse",
+            "to": "Completed",
+            "trigger": "Parse success",
+            "action": "Emit CurrentWeatherData or ForecastData",
+            "condition": "schema valid",
+            "timeout": "10ms"
+          },
+          {
+            "from": "FetchingCurrentWeather",
+            "to": "Error",
+            "trigger": "HTTP error or network failure",
+            "action": "Emit APIError",
+            "condition": "response failed or timed out",
+            "timeout": "10ms"
+          },
+          {
+            "from": "FetchingForecast",
+            "to": "Error",
+            "trigger": "HTTP error or network failure",
+            "action": "Emit APIError",
+            "condition": "response failed or timed out",
+            "timeout": "10ms"
+          },
+          {
+            "from": "ParsingResponse",
+            "to": "Error",
+            "trigger": "Parse failed",
+            "action": "Emit APIError",
+            "condition": "payload malformed",
+            "timeout": "10ms"
+          },
+          {
+            "from": "Completed",
+            "to": "Idle",
+            "trigger": "Request cycle closed",
+            "action": "Clear transient request state",
+            "condition": "outputs consumed",
+            "timeout": "10ms"
+          },
+          {
+            "from": "Error",
+            "to": "Idle",
+            "trigger": "Error handling completed",
+            "action": "Clear transient request state",
+            "condition": "APIError emitted",
+            "timeout": "10ms"
+          }
+        ]
+      },
+      {
+        "component": "DataFormatter",
+        "states": [
+          {
+            "name": "Idle",
+            "meaning": "Waiting for weather data."
+          },
+          {
+            "name": "Formatting",
+            "meaning": "Converting raw weather data into readable text and units."
+          },
+          {
+            "name": "Ready",
+            "meaning": "FormattedWeatherDisplay emitted."
+          },
+          {
+            "name": "Error",
+            "meaning": "Formatting failed due to invalid input or conversion issue."
+          }
+        ],
+        "transitions": [
+          {
+            "from": "Idle",
+            "to": "Formatting",
+            "trigger": "CurrentWeatherData or ForecastData received",
+            "action": "Validate and format data",
+            "condition": "input present",
+            "timeout": "30ms"
+          },
+          {
+            "from": "Formatting",
+            "to": "Ready",
+            "trigger": "Formatting success",
+            "action": "Emit FormattedWeatherDisplay",
+            "condition": "all required values rendered",
+            "timeout": "10ms"
+          },
+          {
+            "from": "Formatting",
+            "to": "Error",
+            "trigger": "Formatting failed",
+            "action": "Emit APIError",
+            "condition": "invalid input or formatting exception",
+            "timeout": "10ms"
+          },
+          {
+            "from": "Ready",
+            "to": "Idle",
+            "trigger": "Display consumption complete",
+            "action": "Reset formatting context",
+            "condition": "output consumed",
+            "timeout": "5ms"
+          },
+          {
+            "from": "Error",
+            "to": "Idle",
+            "trigger": "Error emitted",
+            "action": "Reset formatting context",
+            "condition": "error routed",
+            "timeout": "5ms"
+          }
+        ]
+      },
+      {
+        "component": "ErrorHandler",
+        "states": [
+          {
+            "name": "Idle",
+            "meaning": "Waiting for APIError or ValidationError."
+          },
+          {
+            "name": "Normalizing",
+            "meaning": "Mapping internal error to user-readable message."
+          },
+          {
+            "name": "Ready",
+            "meaning": "ErrorMessage emitted."
+          }
+        ],
+        "transitions": [
+          {
+            "from": "Idle",
+            "to": "Normalizing",
+            "trigger": "APIError or ValidationError received",
+            "action": "Map code to user message",
+            "condition": "error object present",
+            "timeout": "10ms"
+          },
+          {
+            "from": "Normalizing",
+            "to": "Ready",
+            "trigger": "Mapping success",
+            "action": "Emit ErrorMessage",
+            "condition": "title and detail produced",
+            "timeout": "10ms"
+          },
+          {
+            "from": "Ready",
+            "to": "Idle",
+            "trigger": "Display consumption complete",
+            "action": "Clear normalized error",
+            "condition": "message consumed",
+            "timeout": "5ms"
+          }
+        ]
+      },
+      {
+        "component": "WeatherDisplay",
+        "states": [
+          {
+            "name": "Idle",
+            "meaning": "No active content rendered."
+          },
+          {
+            "name": "Loading",
+            "meaning": "Waiting for weather or error output."
+          },
+          {
+            "name": "DisplayingWeather",
+            "meaning": "Formatted weather and forecast are rendered."
+          },
+          {
+            "name": "DisplayingError",
+            "meaning": "Error message is rendered."
+          }
+        ],
+        "transitions": [
+          {
+            "from": "Idle",
+            "to": "Loading",
+            "trigger": "Fetch operation initiated",
+            "action": "Show loading indicator",
+            "condition": "request started",
+            "timeout": "20ms"
+          },
+          {
+            "from": "Loading",
+            "to": "DisplayingWeather",
+            "trigger": "FormattedWeatherDisplay received",
+            "action": "Render weather dashboard",
+            "condition": "formatted data valid",
+            "timeout": "50ms"
+          },
+          {
+            "from": "Loading",
+            "to": "DisplayingError",
+            "trigger": "ErrorMessage received",
+            "action": "Render error panel",
+            "condition": "error message valid",
+            "timeout": "50ms"
+          },
+          {
+            "from": "DisplayingWeather",
+            "to": "Loading",
+            "trigger": "Refresh requested",
+            "action": "Show loading indicator",
+            "condition": "new fetch started",
+            "timeout": "20ms"
+          },
+          {
+            "from": "DisplayingError",
+            "to": "Loading",
+            "trigger": "Retry selected",
+            "action": "Show loading indicator",
+            "condition": "retry_available equals 1",
+            "timeout": "20ms"
+          }
+        ]
+      }
+    ],
+    "timing_specifications": [
+      {
+        "requirement_id": "FR-01",
+        "constraint": "API key validation and storage latency",
+        "value": "< 20ms",
+        "deadline": "20ms after save action",
+        "source": "Derived from APIConfiguration interface performance constraints",
+        "wcet_consideration": "Includes trim, format validation, and session storage commit within 20ms worst case",
+        "jitter_tolerance": "5ms"
+      },
+      {
+        "requirement_id": "FR-02",
+        "constraint": "Location validation latency",
+        "value": "< 15ms",
+        "deadline": "15ms after submit action",
+        "source": "Derived from LocationInput validation constraints",
+        "wcet_consideration": "Includes mode selection check, city pattern check, or coordinate range check",
+        "jitter_tolerance": "5ms"
+      },
+      {
+        "requirement_id": "FR-03",
+        "constraint": "Current weather fetch and parse latency",
+        "value": "< 800ms",
+        "deadline": "800ms after request dispatch under nominal network conditions",
+        "source": "Derived from WeatherAPIClient CurrentWeatherData output constraint",
+        "wcet_consideration": "Covers request transmission, response receipt, JSON parsing, and object publication",
+        "jitter_tolerance": "100ms"
+      },
+      {
+        "requirement_id": "FR-04",
+        "constraint": "Current weather display formatting and rendering latency",
+        "value": "< 80ms",
+        "deadline": "80ms after CurrentWeatherData reception",
+        "source": "30ms formatting plus 50ms render budget",
+        "wcet_consideration": "Includes formatting, view-model binding, and render commit",
+        "jitter_tolerance": "10ms"
+      },
+      {
+        "requirement_id": "FR-05",
+        "constraint": "Forecast fetch and parse latency",
+        "value": "< 1000ms",
+        "deadline": "1000ms after request dispatch under nominal network conditions",
+        "source": "Derived from WeatherAPIClient ForecastData output constraint",
+        "wcet_consideration": "Covers request transmission, response receipt, parsing of exactly 5 entries, and object publication",
+        "jitter_tolerance": "120ms"
+      },
+      {
+        "requirement_id": "FR-06",
+        "constraint": "API error presentation latency",
+        "value": "< 60ms",
+        "deadline": "60ms after error detection",
+        "source": "10ms normalization plus 50ms render budget",
+        "wcet_consideration": "Includes APIError mapping and error panel render",
+        "jitter_tolerance": "10ms"
+      },
+      {
+        "requirement_id": "FR-07",
+        "constraint": "Input validation completion latency",
+        "value": "< 20ms",
+        "deadline": "20ms after input submission",
+        "source": "Derived from APIConfiguration and LocationInput validation budgets",
+        "wcet_consideration": "Worst case uses API key validation path",
+        "jitter_tolerance": "5ms"
+      },
+      {
+        "requirement_id": "FR-08",
+        "constraint": "Weather data formatting latency",
+        "value": "< 30ms",
+        "deadline": "30ms after raw data arrival",
+        "source": "Derived from DataFormatter output constraint",
+        "wcet_consideration": "Includes unit mapping and text generation for current and forecast data",
+        "jitter_tolerance": "5ms"
+      },
+      {
+        "requirement_id": "UI-01",
+        "constraint": "API key save interaction response",
+        "value": "< 50ms",
+        "deadline": "50ms after user presses save",
+        "source": "UI responsiveness allocation derived from validation plus view update",
+        "wcet_consideration": "Includes input capture, validation initiation, and confirmation or error indication",
+        "jitter_tolerance": "10ms"
+      },
+      {
+        "requirement_id": "UI-02",
+        "constraint": "Location input field response",
+        "value": "< 50ms",
+        "deadline": "50ms after user submits location",
+        "source": "UI responsiveness allocation derived from LocationInput flow",
+        "wcet_consideration": "Includes input capture, validation initiation, and status update",
+        "jitter_tolerance": "10ms"
+      },
+      {
+        "requirement_id": "UI-03",
+        "constraint": "Dashboard render response",
+        "value": "< 50ms",
+        "deadline": "50ms after receiving formatted display data or error message",
+        "source": "Derived from WeatherDisplay render constraints",
+        "wcet_consideration": "Includes view-model binding and final frame commit",
+        "jitter_tolerance": "10ms"
+      },
+      {
+        "requirement_id": "ER-01",
+        "constraint": "Invalid API key error presentation",
+        "value": "< 60ms",
+        "deadline": "60ms after invalid key detection",
+        "source": "ValidationError to ErrorMessage and render budget",
+        "wcet_consideration": "Includes normalization and visual error update",
+        "jitter_tolerance": "10ms"
+      },
+      {
+        "requirement_id": "ER-02",
+        "constraint": "Location not found or invalid location message presentation",
+        "value": "< 60ms",
+        "deadline": "60ms after location error detection",
+        "source": "ErrorHandler and WeatherDisplay constraints",
+        "wcet_consideration": "Includes error mapping and render",
+        "jitter_tolerance": "10ms"
+      },
+      {
+        "requirement_id": "ER-03",
+        "constraint": "Network error and retry option presentation",
+        "value": "< 60ms",
+        "deadline": "60ms after network failure detection",
+        "source": "Derived from NetworkErrorRecoveryFlow",
+        "wcet_consideration": "Includes retryability evaluation, message generation, and render",
+        "jitter_tolerance": "10ms"
+      }
+    ]
+  },
+  "design_management": {
+    "design_tools": [
+      "JSON structured detailed design specification",
+      "SysML-equivalent structural and behavioral modeling represented in JSON",
+      "Requirements traceability matrix derived from source_xml.traceability"
+    ],
+    "modeling_language": "SysML-equivalent structured JSON notation",
+    "resource_requirements": {
+      "design_environment": "Standard engineering workstation for specification authoring and review",
+      "repository_access": "Controlled access to version-managed project workspace",
+      "review_tools": "JSON diff and review tooling",
+      "validation_method": "Rule-based ASPICE SWE.3 compliance review"
+    }
+  },
+  "responsibilities": {
+    "design_author": "[VALIDATED_DEFAULT] Software Designer",
+    "design_reviewer": "[VALIDATED_DEFAULT] Software Architect",
+    "approval_authority": "[VALIDATED_DEFAULT] Project Technical Lead"
+  },
+  "training": {
+    "required_training": [
+      "ASPICE SWE.3 detailed design methods",
+      "Interface and data type specification practices",
+      "SysML-equivalent modeling notation used in project artifacts",
+      "Requirements traceability and design review procedure"
+    ]
+  },
+  "work_product_management": {
+    "storage_location": "uc3_a2a_pipeline/out/",
+    "version_control": "Managed in project configuration management system",
+    "traceability_maintenance": "Maintained through requirement-to-component and requirement-to-dynamic-aspect mappings",
+    "work_product_identifiers": [
+      "detailed_design_spec.json",
+      "validation_report.json",
+      "validated_detailed_design.json"
+    ]
+  },
+  "quality_management": {
+    "design_review_process": "Design author updates specification, reviewer checks ASPICE SWE.3 compliance, findings are corrected, and approval authority approves final baseline.",
+    "correction_mechanism": "Detected non-compliances are logged in validation_report.json and corrected in validated_detailed_design.json.",
+    "quality_gates": [
+      "All provided architecture blocks have corresponding static and dynamic design elements",
+      "All provided requirements are traced to components",
+      "BP1 and BP2 compliance score >= 90",
+      "No critical interface or timing specification omissions"
+    ]
+  },
+  "resource_constraints": {
+    "processing_constraint": "Detailed design targets standard application-class execution environment with per-operation timing constraints as specified in dynamic_aspects.timing_specifications.",
+    "memory_constraint": "Design data objects shall remain bounded by declared interface and data type structures; forecast output is limited to exactly 5 entries and VisualOutput secondary_items is limited to 0..10 entries.",
+    "real_time_behavior": "All externally visible validation, formatting, error handling, and rendering paths shall comply with declared millisecond timing budgets."
+  }
+}

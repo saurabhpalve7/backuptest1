@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/palve/Downloads/finaltesting/mlruns/902519751665140702/93a480ce6e6a4cda8bf5dab066c1abaa/artifacts
+end_time: 1773318126086
+entry_point_name: ''
+experiment_id: '902519751665140702'
+lifecycle_stage: active
+run_id: 93a480ce6e6a4cda8bf5dab066c1abaa
+run_name: aspice-validation-agent
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773317955335
+status: 3
+tags: []
+user_id: palve

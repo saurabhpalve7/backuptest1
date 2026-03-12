@@ -1,0 +1,44 @@
+2026-02-13 12:25:33 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-13 12:57:26 - design-agent - INFO - Design Agent shutting down
+2026-02-13 12:58:19 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-20 12:16:28 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-20 18:15:13 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-20 19:38:48 - design-agent - INFO - Design Agent shutting down
+2026-02-22 17:42:40 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-22 17:42:49 - design-agent - INFO - Design Agent shutting down
+2026-02-22 17:44:01 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-22 17:44:01 - design-agent - INFO - Running in client mode with XML: .\weather_dashboard.xml
+2026-02-22 17:44:01 - design-agent - INFO - Calling Design Agent with: .\weather_dashboard.xml
+2026-02-22 17:46:25 - design-agent - INFO - Design Agent Result:
+2026-02-22 17:46:25 - design-agent - INFO - {'timestamp': '2026-02-22T16:46:25.677049+00:00', 'status': <TaskState.completed: 'completed'>, 'task_id': '7412695c-a12d-4888-914a-5910fb1ed90f', 'context_id': '19b9829b-34f9-46d8-8de1-8173662dc8d5', 'message': {'{"result":"E:\\\\uc3-engineering-agent-platform\\\\uc3_a2a_pipeline\\\\out\\\\detailed_design_spec.json"}'}}
+2026-02-22 17:49:47 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-22 17:52:21 - design-agent - INFO - Design Agent shutting down
+2026-02-25 19:40:18 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-25 20:40:24 - design-agent - INFO - Design Agent shutting down
+2026-02-25 21:09:01 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-25 23:51:26 - design-agent - INFO - Design Agent shutting down
+2026-02-25 23:51:36 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-26 00:07:54 - design-agent - INFO - Design Agent shutting down
+2026-02-26 00:38:22 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-26 01:15:55 - design-agent - INFO - Design Agent shutting down
+2026-02-26 01:31:48 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-26 01:51:04 - design-agent - INFO - Design Agent shutting down
+2026-02-26 10:00:05 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-26 10:29:50 - design-agent - INFO - Design Agent shutting down
+2026-02-27 19:00:41 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-27 19:00:41 - design-agent - INFO - Running in client mode with XML: .\basic_cal_1.xml
+2026-02-27 19:00:42 - design-agent - INFO - Calling Design Agent with: .\basic_cal_1.xml
+2026-02-27 19:03:47 - design-agent - INFO - Design Agent Result:
+2026-02-27 19:03:47 - design-agent - INFO - {'timestamp': '2026-02-27T18:03:47.413043+00:00', 'status': <TaskState.completed: 'completed'>, 'task_id': '1b6d8981-5b90-43e8-b064-25967e25c507', 'context_id': '3e1d0c20-b40d-485c-a0c5-feda3fbfb6b8', 'message': {'{"result":"E:\\\\uc3-engineering-agent-platform\\\\uc3_a2a_pipeline\\\\out\\\\detailed_design_spec.json"}'}}
+2026-02-27 19:12:07 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-27 19:12:07 - design-agent - INFO - Running in client mode with XML: .\basic_cal_1.xml
+2026-02-27 19:12:08 - design-agent - INFO - Calling Design Agent with: .\basic_cal_1.xml
+2026-02-27 19:15:11 - design-agent - INFO - Design Agent Result:
+2026-02-27 19:15:11 - design-agent - INFO - {'timestamp': '2026-02-27T18:15:11.071693+00:00', 'status': <TaskState.completed: 'completed'>, 'task_id': 'c148858b-9df9-4d86-a3fe-f50b73764858', 'context_id': 'e1b48609-2bc7-449e-92db-f9e265dfafad', 'message': {'{"result":"E:\\\\uc3-engineering-agent-platform\\\\uc3_a2a_pipeline\\\\out\\\\detailed_design_spec.json"}'}}
+2026-02-27 20:03:52 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-02-27 20:03:52 - design-agent - INFO - Running in client mode with XML: .\basic_cal_1.xml
+2026-02-27 20:03:52 - design-agent - INFO - Calling Design Agent with: .\basic_cal_1.xml
+2026-02-27 20:07:01 - design-agent - INFO - Design Agent Result:
+2026-02-27 20:07:01 - design-agent - INFO - {'timestamp': '2026-02-27T19:07:01.304542+00:00', 'status': <TaskState.completed: 'completed'>, 'task_id': '7491ea13-f942-429c-adfa-4dd564be412b', 'context_id': 'baa04f12-184a-4ae7-9035-3ce6e64b61eb', 'message': {'{"result":"E:\\\\uc3-engineering-agent-platform\\\\uc3_a2a_pipeline\\\\out\\\\detailed_design_spec.json"}'}}
+2026-03-04 13:42:53 - design-agent - INFO - Design Agent listening at http://localhost:7101/design
+2026-03-05 20:33:14 - design-agent - INFO - Design Agent shutting down

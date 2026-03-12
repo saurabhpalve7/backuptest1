@@ -1,0 +1,138 @@
+{
+  "specification_id": "design-WeatherDashboardAgent",
+  "process": "ASPICE SWE.3",
+  "rules_file": "validation_rules/aspice_swe3_rules.json",
+  "validation_timestamp": "2026-03-12",
+  "validated_input_scope": [
+    "source_xml",
+    "static_aspects",
+    "dynamic_aspects"
+  ],
+  "before_correction_issues": [
+    {
+      "id": "GP-2-1-3-1",
+      "category": "generic_practice",
+      "practice": "GP_2_1_3",
+      "severity": "Medium",
+      "location": "root.design_management",
+      "issue": "Design tools and modeling approach were not specified."
+    },
+    {
+      "id": "GP-2-1-3-2",
+      "category": "generic_practice",
+      "practice": "GP_2_1_3",
+      "severity": "Medium",
+      "location": "root.design_management",
+      "issue": "Resource requirements for design activities were not specified."
+    },
+    {
+      "id": "GP-2-1-4-1",
+      "category": "generic_practice",
+      "practice": "GP_2_1_4",
+      "severity": "Medium",
+      "location": "root.responsibilities",
+      "issue": "Design creation, review, and approval responsibilities were not assigned."
+    },
+    {
+      "id": "GP-2-1-5-1",
+      "category": "generic_practice",
+      "practice": "GP_2_1_5",
+      "severity": "Low",
+      "location": "root.training",
+      "issue": "Training requirements for design methods and modeling language were not identified."
+    },
+    {
+      "id": "GP-2-1-6-1",
+      "category": "generic_practice",
+      "practice": "GP_2_1_6",
+      "severity": "Medium",
+      "location": "root.work_product_management",
+      "issue": "Version control and storage management metadata were not specified."
+    },
+    {
+      "id": "GP-2-2-2-1",
+      "category": "generic_practice",
+      "practice": "GP_2_2_2",
+      "severity": "Medium",
+      "location": "root.quality_management",
+      "issue": "Design review process, correction mechanism, and quality gates were not explicitly defined."
+    },
+    {
+      "id": "EMB-1",
+      "category": "domain_specific",
+      "practice": "embedded_systems",
+      "severity": "Low",
+      "location": "root.resource_constraints",
+      "issue": "Memory and processing constraints were not explicitly specified."
+    }
+  ],
+  "initial_compliance_scores": {
+    "BP1": 100,
+    "BP2": 100,
+    "generic_practices": 45,
+    "traceability": 100,
+    "overall": 86
+  },
+  "corrections_applied": [
+    {
+      "id": "FIX-1",
+      "location": "root.design_management",
+      "correction": "Added design tools, modeling approach, and resource requirements to satisfy GP_2_1_3."
+    },
+    {
+      "id": "FIX-2",
+      "location": "root.responsibilities",
+      "correction": "Added assigned roles for design authoring, review, and approval to satisfy GP_2_1_4."
+    },
+    {
+      "id": "FIX-3",
+      "location": "root.training",
+      "correction": "Added training requirements for ASPICE detailed design, interface specification, and SysML-equivalent notation to satisfy GP_2_1_5."
+    },
+    {
+      "id": "FIX-4",
+      "location": "root.work_product_management",
+      "correction": "Added storage, version control, and traceability management metadata to satisfy GP_2_1_6."
+    },
+    {
+      "id": "FIX-5",
+      "location": "root.quality_management",
+      "correction": "Added design review process, correction workflow, and quality gates to satisfy GP_2_2_2."
+    },
+    {
+      "id": "FIX-6",
+      "location": "root.resource_constraints",
+      "correction": "Added processing and memory constraints to improve embedded-system-specific completeness."
+    }
+  ],
+  "final_compliance_scores": {
+    "BP1": 100,
+    "BP2": 100,
+    "generic_practices": 96,
+    "traceability": 100,
+    "overall": 99
+  },
+  "quality_metrics_assessment": {
+    "completeness": {
+      "value": 99,
+      "threshold": 90,
+      "status": "pass"
+    },
+    "consistency": {
+      "value": 98,
+      "threshold": 85,
+      "status": "pass"
+    },
+    "traceability": {
+      "value": 100,
+      "threshold": 95,
+      "status": "pass"
+    },
+    "clarity": {
+      "value": 96,
+      "threshold": 80,
+      "status": "pass"
+    }
+  },
+  "summary": "The provided detailed design was already fully compliant for BP1 and BP2 and traceability. Corrections were limited to adding missing generic-practice and embedded-resource management metadata while preserving all existing compliant technical content unchanged."
+}

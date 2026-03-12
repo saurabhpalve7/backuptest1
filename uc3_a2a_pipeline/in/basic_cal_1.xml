@@ -1,0 +1,121 @@
+<model name="BasicCalculatorAgent">
+
+  <!-- ================= REQUIREMENTS ================= -->
+
+  <requirements>
+
+    <requirement id="FR-01">
+      <name>NumericInput</name>
+      <text>The system shall accept numeric input from the user.</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-02">
+      <name>AdditionOperation</name>
+      <text>The system shall perform addition between two numeric values.</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-03">
+      <name>SubtractionOperation</name>
+      <text>The system shall perform subtraction between two numeric values.</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-04">
+      <name>MultiplicationOperation</name>
+      <text>The system shall perform multiplication between two numeric values.</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="FR-05">
+      <name>DivisionOperation</name>
+      <text>The system shall perform division between two numeric values and prevent division by zero.</text>
+      <type>Functional</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+    <requirement id="UI-01">
+      <name>BasicKeypad</name>
+      <text>The system shall provide a keypad for numeric and operator input.</text>
+      <type>UserInterface</type>
+      <verifyBy>Inspection</verifyBy>
+    </requirement>
+
+    <requirement id="UI-02">
+      <name>ResultDisplay</name>
+      <text>The system shall display the calculation result to the user.</text>
+      <type>UserInterface</type>
+      <verifyBy>Inspection</verifyBy>
+    </requirement>
+
+    <requirement id="ER-01">
+      <name>ErrorHandling</name>
+      <text>The system shall display an error message for invalid operations.</text>
+      <type>ErrorHandling</type>
+      <verifyBy>UnitTest</verifyBy>
+    </requirement>
+
+  </requirements>
+
+  <!-- ================= ARCHITECTURE ================= -->
+
+  <architecture>
+
+    <block id="B1" name="InputHandler">
+      <interfaces>
+        <input>NumericKeyPress</input>
+        <input>OperatorKeyPress</input>
+        <output>OperandPair</output>
+      </interfaces>
+      <allocatedRequirements>FR-01,UI-01</allocatedRequirements>
+    </block>
+
+    <block id="B2" name="ArithmeticEngine">
+      <interfaces>
+        <input>OperandPair</input>
+        <output>CalculationResult</output>
+      </interfaces>
+      <allocatedRequirements>FR-02,FR-03,FR-04,FR-05</allocatedRequirements>
+    </block>
+
+    <block id="B3" name="ErrorHandler">
+      <interfaces>
+        <input>CalculationResult</input>
+        <output>ErrorMessage</output>
+      </interfaces>
+      <allocatedRequirements>ER-01</allocatedRequirements>
+    </block>
+
+    <block id="B4" name="DisplayUnit">
+      <interfaces>
+        <input>CalculationResult</input>
+        <output>VisualOutput</output>
+      </interfaces>
+      <allocatedRequirements>UI-02</allocatedRequirements>
+    </block>
+
+  </architecture>
+
+  <!-- ================= TRACEABILITY ================= -->
+
+  <traceability>
+
+    <map requirement="FR-01" component="InputHandler"/>
+    <map requirement="FR-02" component="ArithmeticEngine"/>
+    <map requirement="FR-03" component="ArithmeticEngine"/>
+    <map requirement="FR-04" component="ArithmeticEngine"/>
+    <map requirement="FR-05" component="ArithmeticEngine"/>
+
+    <map requirement="UI-01" component="InputHandler"/>
+    <map requirement="UI-02" component="DisplayUnit"/>
+
+    <map requirement="ER-01" component="ErrorHandler"/>
+
+  </traceability>
+
+</model>

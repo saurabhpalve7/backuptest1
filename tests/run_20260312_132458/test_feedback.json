@@ -1,0 +1,8 @@
+{
+  "weatherapiclient": [
+    {
+      "name": "test_parse_current_weather_returns_model_for_valid_payload",
+      "traceback": "\n**Message:** `Failed: DID NOT RAISE <class 'models.ValidationError'>`\n\n<details><summary>Traceback</summary>\n\n```python\ncomponent = <locationinput.LocationInput object at 0x105718810>\n\n    @pytest.mark.requirement(\"FR-07\")\n    def test_build_location_rejects_both_city_and_coordinates_active_in_city_mode(component):\n>       with pytest.raises(ValidationError) as exc_info:\nE       Failed: DID NOT RAISE <class 'models.ValidationError'>\n\ntest_locationinput.py:86: Failed\n```\n</details>\n\n\n"
+    }
+  ]
+}

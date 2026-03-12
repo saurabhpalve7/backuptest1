@@ -1,0 +1,141 @@
+{
+  "aspice_swe3_validation_rules": {
+    "process": "SWE.3 - Detailed Design",
+    "version": "1.0",
+    "base_practices": {
+      "BP1": {
+        "name": "Specify static aspects",
+        "description": "Specify interfaces, data types, ranges, and units for all components",
+        "criteria": [
+          "All architecture blocks must have defined interfaces",
+          "Interface specifications must include input/output types",
+          "Data types must be specified with ranges and units",
+          "Interface names must follow consistent naming conventions",
+          "All interfaces must have clear input/output definitions"
+        ],
+        "severity_weights": {
+          "missing_interfaces": "Critical",
+          "incomplete_interface_specs": "High",
+          "missing_data_types": "High",
+          "inconsistent_naming": "Medium",
+          "unclear_io_definitions": "Medium"
+        }
+      },
+      "BP2": {
+        "name": "Specify dynamic aspects",
+        "description": "Specify interactions, state transitions, and timing specifications",
+        "criteria": [
+          "All functional requirements must have corresponding interactions",
+          "State transitions must be defined for all components",
+          "Timing specifications must be present for performance requirements",
+          "Interaction participants must include all relevant components",
+          "State transitions must be logically consistent"
+        ],
+        "severity_weights": {
+          "missing_interactions": "Critical",
+          "incomplete_state_transitions": "High",
+          "missing_timing_specs": "High",
+          "inconsistent_participants": "Medium",
+          "illogical_state_transitions": "High"
+        }
+      }
+    },
+    "generic_practices": {
+      "GP_2_1_3": {
+        "name": "Provide resources",
+        "description": "Ensure adequate resources for design activities",
+        "criteria": [
+          "Design tools and modeling languages are specified",
+          "SysML or equivalent modeling approach is used",
+          "Resource requirements are clearly defined"
+        ]
+      },
+      "GP_2_1_4": {
+        "name": "Assign responsibility",
+        "description": "Clear assignment of design creation and review responsibilities",
+        "criteria": [
+          "Design creation responsibilities are assigned",
+          "Review responsibilities are clearly defined",
+          "Approval authorities are specified"
+        ]
+      },
+      "GP_2_1_5": {
+        "name": "Train staff",
+        "description": "Ensure staff are trained in design methods and modeling languages",
+        "criteria": [
+          "Training requirements are identified",
+          "Design methods training is specified",
+          "Modeling language training is included"
+        ]
+      },
+      "GP_2_1_6": {
+        "name": "Manage work products",
+        "description": "Proper management of design specifications and version control",
+        "criteria": [
+          "Design specifications are properly stored",
+          "Version control is implemented",
+          "Work product traceability is maintained"
+        ]
+      },
+      "GP_2_2_1": {
+        "name": "Monitor process",
+        "description": "Monitor that all design units are properly designed",
+        "criteria": [
+          "All architecture blocks have corresponding design elements",
+          "Design completeness is verified",
+          "Missing design elements are identified"
+        ]
+      },
+      "GP_2_2_2": {
+        "name": "Control process",
+        "description": "Control design process through reviews and corrections",
+        "criteria": [
+          "Design review process is defined",
+          "Correction mechanisms are in place",
+          "Quality gates are established"
+        ]
+      }
+    },
+    "domain_specific_rules": {
+      "real_time_systems": {
+        "timing_requirements": "Must have explicit timing constraints",
+        "state_consistency": "State transitions must be deterministic",
+        "interface_contracts": "Interfaces must specify timing guarantees"
+      },
+      "safety_critical_systems": {
+        "safety_requirements": "Must trace to safety requirements",
+        "fault_handling": "Must specify fault detection and handling",
+        "redundancy": "Must address redundancy requirements"
+      },
+      "embedded_systems": {
+        "resource_constraints": "Must specify memory and processing constraints",
+        "hardware_interfaces": "Must define hardware interface requirements",
+        "real_time_behavior": "Must specify real-time characteristics"
+      }
+    },
+    "traceability_rules": {
+      "requirement_coverage": "All requirements must be traced to components",
+      "interface_consistency": "Interfaces must be consistent across components",
+      "state_consistency": "State transitions must be consistent with requirements",
+      "timing_consistency": "Timing specifications must be consistent with requirements"
+    },
+    "quality_metrics": {
+      "completeness": {
+        "description": "Percentage of requirements covered by design elements",
+        "threshold": 90
+      },
+      "consistency": {
+        "description": "Consistency between different design aspects",
+        "threshold": 85
+      },
+      "traceability": {
+        "description": "Percentage of requirements with clear traceability",
+        "threshold": 95
+      },
+      "clarity": {
+        "description": "Clarity and understandability of design specifications",
+        "threshold": 80
+      }
+    }
+  }
+}

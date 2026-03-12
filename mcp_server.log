@@ -1,0 +1,747 @@
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+JSON Parse Error: Unterminated string starting at: line 850 column 7 (char 34181)
+Trying to fix malformed JSON...
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+JSON Parse Error: Unterminated string starting at: line 818 column 7 (char 33974)
+Trying to fix malformed JSON...
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: D:\A2A_New\Aspice\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['D:\\A2A_New\\Aspice\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\mcp_server\\.env', 'D:\\A2A_New\\Aspice\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: F:\.env
+[MCP SERVER INIT] Checking: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Found .env at: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Loaded .env from: F:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from F:\uc3-engineering-agent-platform\.env (length: 164)
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+STATIC tool called with content length: 3696
+Successfully parsed XML content. Found 4 blocks.
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+DYNAMIC tool called with content length: 3696
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+STATIC tool called with content length: 3817
+Successfully parsed XML content. Found 4 blocks.
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+DYNAMIC tool called with content length: 3817
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+STATIC tool called with content length: 3817
+Successfully parsed XML content. Found 4 blocks.
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+DYNAMIC tool called with content length: 3817
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+STATIC tool called with content length: 3817
+Successfully parsed XML content. Found 4 blocks.
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+DYNAMIC tool called with content length: 3817
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+STATIC tool called with content length: 3817
+Successfully parsed XML content. Found 4 blocks.
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+DYNAMIC tool called with content length: 3817
+Calling OpenAI LLM to generate content...
+Available OPENAI_API_KEY: True
+SUCCESS: LLM content generated successfully
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: E:\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\mcp_server\.env
+[MCP SERVER INIT] Checking: E:\uc3-engineering-agent-platform\.env
+[MCP SERVER INIT] WARNING: No .env file found in standard locations.
+[MCP SERVER INIT] Tried: ['E:\\.env', 'E:\\uc3-engineering-agent-platform\\.env', 'E:\\uc3-engineering-agent-platform\\mcp_server\\.env', 'E:\\uc3-engineering-agent-platform\\.env']
+[MCP SERVER INIT] OPENAI_API_KEY found in environment (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/.env
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Found .env at: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Loaded .env from: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from /Users/palve/Downloads/finaltesting/.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/.env
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Found .env at: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Loaded .env from: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from /Users/palve/Downloads/finaltesting/.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/.env
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Found .env at: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Loaded .env from: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from /Users/palve/Downloads/finaltesting/.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/.env
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Found .env at: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Loaded .env from: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from /Users/palve/Downloads/finaltesting/.env (length: 164)
+[MCP SERVER INIT] Searching for .env file...
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/.env
+[MCP SERVER INIT] Checking: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Found .env at: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] Loaded .env from: /Users/palve/Downloads/finaltesting/.env
+[MCP SERVER INIT] SUCCESS: OPENAI_API_KEY loaded from /Users/palve/Downloads/finaltesting/.env (length: 164)

@@ -1,0 +1,72 @@
+{
+  "component_name": "DataFormatter",
+  "requirements": [
+    {
+      "id": "FR-04",
+      "description": "The system shall display temperature, humidity, wind speed, and weather condition for the current weather."
+    },
+    {
+      "id": "FR-08",
+      "description": "The system shall format weather data with appropriate units and readable text."
+    }
+  ],
+  "design_contract": {
+    "description": "DataFormatter accepts CurrentWeatherData and ForecastData and produces FormattedWeatherDisplay. It validates that current weather input contains all mandatory fields within declared ranges and that forecast input contains exactly 5 valid forecast entries. It formats temperature in \u00b0C, humidity in %, and wind speed in m/s into human-readable non-empty strings for downstream display.",
+    "preconditions": "WeatherAPIClient emitted CurrentWeatherData and/or ForecastData. CurrentWeatherData must contain all mandatory fields and values within declared ranges. ForecastData must contain exactly 5 entries satisfying ForecastDay constraints before formatting.",
+    "postconditions": "Current weather and forecast values are available for formatting and a FormattedWeatherDisplay is available to WeatherDisplay. Output current_summary must be non-empty and forecast summaries must contain 5 human-readable entries with appropriate units.",
+    "error_handling": "Generate APIError with code INVALID_CURRENT_WEATHER_DATA if mandatory current-weather fields are missing. Generate APIError with code INVALID_FORECAST_DATA if forecast array length differs from 5 or entries are malformed. If formatting fails, emit APIError with code DISPLAY_FORMAT_ERROR."
+  },
+  "methods_to_test": [
+    "format_weather"
+  ],
+  "signatures": {
+    "format_weather": {
+      "signature": "(self, current: CurrentWeatherData, forecast: ForecastData) -> FormattedWeatherDisplay",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "CurrentWeatherData": {
+      "fields": {
+        "temperature_c": "float",
+        "humidity_percent": "int",
+        "wind_speed_mps": "float",
+        "condition_text": "str",
+        "location_label": "str"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; humidity_percent 0..100; wind_speed_mps >= 0.0; condition_text min_length=1 max_length=200; location_label min_length=1 max_length=120"
+    },
+    "ForecastEntry": {
+      "fields": {
+        "date_label": "str",
+        "temperature_c": "float",
+        "humidity_percent": "int",
+        "wind_speed_mps": "float",
+        "condition_text": "str"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; date_label min_length=1 max_length=40; humidity_percent 0..100; wind_speed_mps >= 0.0; condition_text min_length=1 max_length=200"
+    },
+    "ForecastData": {
+      "fields": {
+        "entries": "List[ForecastEntry]"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; entries min_length=5 max_length=5"
+    },
+    "FormattedForecastEntry": {
+      "fields": {
+        "title": "str",
+        "subtitle": "str"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'"
+    },
+    "FormattedWeatherDisplay": {
+      "fields": {
+        "title": "str",
+        "current_summary": "str",
+        "metrics": "List[str]",
+        "forecast_items": "List[FormattedForecastEntry]"
+      },
+      "rules": "keyword arguments only; Pydantic BaseModel with extra='forbid'; metrics max_length=10; forecast_items min_length=5 max_length=5"
+    }
+  }
+}

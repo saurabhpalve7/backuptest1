@@ -1,0 +1,123 @@
+{
+  "component_name": "weatherapiclient",
+  "requirements": [
+    {
+      "id": "FR-03",
+      "description": "The system shall fetch current weather data from the weather API using the provided location and API key."
+    },
+    {
+      "id": "FR-05",
+      "description": "The system shall fetch and display a 5-day weather forecast."
+    },
+    {
+      "id": "FR-06",
+      "description": "The system shall handle API errors gracefully and provide meaningful error messages to the user."
+    }
+  ],
+  "design_contract": {
+    "description": "WeatherAPIClient calls current weather and forecast endpoints using validated LocationData and APIKeyData, transforms successful JSON payloads into CurrentWeatherData and ForecastData, and raises structured APIError objects for network, HTTP status, and parsing failures.",
+    "preconditions": "LocationData input must already satisfy LocationData constraints and must not be null. APIKeyData input must be present and previously validated to exact length 64. For _build_params, location.mode must be CITY with city_name set and coordinates unset, or COORDINATES with coordinates set and city_name unset/empty. For _perform_request, a URL string and params dict are provided.",
+    "postconditions": "fetch_weather returns a tuple of (CurrentWeatherData, ForecastData) after building params, calling both endpoints, and parsing both responses. _build_params returns a dict containing appid and units plus either q or lat/lon. _perform_request returns decoded JSON dict on successful non-error HTTP response. _parse_current_weather returns a CurrentWeatherData model. _parse_forecast returns a ForecastData model with exactly 5 ForecastEntry items.",
+    "error_handling": "fetch_weather raises APIError with code INVALID_API_KEY_FORMAT when api_key.api_key is empty or not length 64. _build_params raises APIError with code INVALID_LOCATION_PAYLOAD for unsupported or inconsistent location payload. _perform_request catches requests.RequestException and raises APIError code NETWORK_ERROR. It raises APIError code INVALID_API_KEY on HTTP 401, LOCATION_NOT_FOUND on HTTP 404, and WEATHER_API_ERROR on other HTTP status >= 400. These HTTP error branches access response.text directly, so a fake response without a text attribute will cause AttributeError instead of APIError. If response.json() raises ValueError, _perform_request raises APIError code MALFORMED_API_PAYLOAD. _parse_current_weather raises APIError code MALFORMED_CURRENT_WEATHER on KeyError, IndexError, TypeError, or ValueError. _parse_forecast raises APIError code MALFORMED_FORECAST on KeyError, IndexError, TypeError, or ValueError, including when fewer than 5 forecast items are available."
+  },
+  "methods_to_test": [
+    "fetch_weather",
+    "_build_params",
+    "_perform_request",
+    "_parse_current_weather",
+    "_parse_forecast"
+  ],
+  "signatures": {
+    "fetch_weather": {
+      "signature": "(self, location: LocationData, api_key: APIKeyData) -> Tuple[CurrentWeatherData, ForecastData]",
+      "is_property": false
+    },
+    "_build_params": {
+      "signature": "(self, location: LocationData, api_key: APIKeyData) -> dict",
+      "is_property": false
+    },
+    "_perform_request": {
+      "signature": "(self, url: str, params: dict) -> dict",
+      "is_property": false
+    },
+    "_parse_current_weather": {
+      "signature": "(self, payload: dict) -> CurrentWeatherData",
+      "is_property": false
+    },
+    "_parse_forecast": {
+      "signature": "(self, payload: dict) -> ForecastData",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "APIKeyData": {
+      "fields": {
+        "api_key": "str"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra fields forbidden; api_key length must be exactly 64 characters (min_length=64, max_length=64)."
+    },
+    "Coordinates": {
+      "fields": {
+        "latitude": "float",
+        "longitude": "float"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra fields forbidden; latitude validator requires -90.0 <= value <= 90.0 and longitude validator requires -180.0 <= value <= 180.0."
+    },
+    "LocationMode": {
+      "fields": {
+        "CITY": "city",
+        "COORDINATES": "coordinates"
+      },
+      "rules": "Enum values for LocationData.mode."
+    },
+    "LocationData": {
+      "fields": {
+        "mode": "LocationMode",
+        "city_name": "Optional[str]",
+        "coordinates": "Optional[Coordinates]"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra fields forbidden; model-level validator requires exactly one active source matching mode: mode=CITY requires non-empty city_name and coordinates=None, mode=COORDINATES requires coordinates present and city_name absent/empty."
+    },
+    "CurrentWeatherData": {
+      "fields": {
+        "temperature_c": "float",
+        "humidity_percent": "int",
+        "wind_speed_mps": "float",
+        "condition_text": "str",
+        "location_label": "str"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra fields forbidden; humidity_percent constrained to 0..100, wind_speed_mps >= 0.0, condition_text length 1..200, location_label length 1..120."
+    },
+    "ForecastEntry": {
+      "fields": {
+        "date_label": "str",
+        "temperature_c": "float",
+        "humidity_percent": "int",
+        "wind_speed_mps": "float",
+        "condition_text": "str"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra fields forbidden; date_label length 1..40, humidity_percent 0..100, wind_speed_mps >= 0.0, condition_text length 1..200."
+    },
+    "ForecastData": {
+      "fields": {
+        "entries": "List[ForecastEntry]"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra fields forbidden; entries length must be exactly 5 (min_length=5, max_length=5)."
+    },
+    "APIErrorInfo": {
+      "fields": {
+        "code": "str",
+        "message": "str",
+        "details": "Optional[str]",
+        "retry_available": "bool"
+      },
+      "rules": "Pydantic BaseModel, keyword arguments only, extra fields forbidden."
+    },
+    "APIError": {
+      "fields": {
+        "info": "APIErrorInfo"
+      },
+      "rules": "Exception type initialized as APIError(info: APIErrorInfo); raised by WeatherAPIClient for API/network/http/parsing failures."
+    }
+  }
+}

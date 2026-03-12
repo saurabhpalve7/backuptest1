@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/palve/Downloads/finaltesting/mlruns/902519751665140702/a434647af2e34b5992d788776dc39145/artifacts
+end_time: 1773313717861
+entry_point_name: ''
+experiment_id: '902519751665140702'
+lifecycle_stage: active
+run_id: a434647af2e34b5992d788776dc39145
+run_name: Code_Generation_Agent
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773313600454
+status: 3
+tags: []
+user_id: palve

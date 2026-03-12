@@ -1,0 +1,71 @@
+{
+  "component_name": "errorhandler",
+  "requirements": [
+    {
+      "id": "ER-01",
+      "description": "The system shall display a clear error message when the API key is invalid or missing."
+    },
+    {
+      "id": "ER-02",
+      "description": "The system shall display a helpful error message when the location is not found."
+    },
+    {
+      "id": "ER-03",
+      "description": "The system shall handle network errors and display appropriate retry options."
+    }
+  ],
+  "design_contract": {
+    "description": "ErrorHandler maps ValidationError and APIError exceptions into user-presentable ErrorMessage objects using internal code-to-title mappings, and falls back to an unexpected error message for non-mapped exception types.",
+    "preconditions": "An Exception instance is provided to to_error_message; for structured mapping behavior the exception must be an instance of ValidationError or APIError with a non-null info payload.",
+    "postconditions": "Returns an ErrorMessage containing a title, detail, and retry_available flag derived from the supplied exception.",
+    "error_handling": "For ValidationError, unknown codes map to title 'Validation Error'. For APIError, unknown codes map to title 'API Error'. For non-APIError and non-ValidationError exceptions, returns title 'Unexpected Error', detail str(error), and retry_available false. The implementation does not guard against malformed structured exceptions with info=None."
+  },
+  "methods_to_test": [
+    "to_error_message"
+  ],
+  "signatures": {
+    "to_error_message": {
+      "signature": "(self, error: Exception) -> ErrorMessage",
+      "is_property": false
+    }
+  },
+  "models_required": {
+    "ValidationErrorInfo": {
+      "fields": {
+        "code": "str",
+        "message": "str",
+        "details": "Optional[str]"
+      },
+      "rules": "Pydantic BaseModel, extra forbidden, keyword arguments only"
+    },
+    "ValidationError": {
+      "fields": {
+        "info": "ValidationErrorInfo"
+      },
+      "rules": "Exception class constructed as ValidationError(info: ValidationErrorInfo); info must be non-null because __init__ accesses info.message"
+    },
+    "APIErrorInfo": {
+      "fields": {
+        "code": "str",
+        "message": "str",
+        "details": "Optional[str]",
+        "retry_available": "bool"
+      },
+      "rules": "Pydantic BaseModel, extra forbidden, keyword arguments only"
+    },
+    "APIError": {
+      "fields": {
+        "info": "APIErrorInfo"
+      },
+      "rules": "Exception class constructed as APIError(info: APIErrorInfo); info must be non-null because __init__ accesses info.message"
+    },
+    "ErrorMessage": {
+      "fields": {
+        "title": "str",
+        "detail": "str",
+        "retry_available": "bool"
+      },
+      "rules": "Pydantic BaseModel, extra forbidden, keyword arguments only"
+    }
+  }
+}

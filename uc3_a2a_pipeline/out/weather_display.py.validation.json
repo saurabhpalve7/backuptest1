@@ -1,0 +1,118 @@
+{
+  "status": "success",
+  "file_path": "/Users/palve/Downloads/finaltesting/uc3_a2a_pipeline/out/weather_display.py",
+  "issues_found": 2,
+  "issues": [
+    {
+      "cell": null,
+      "code": "TC002",
+      "end_location": {
+        "column": 32,
+        "row": 12
+      },
+      "filename": "/Users/palve/Downloads/finaltesting/uc3_a2a_pipeline/out/weather_display.py",
+      "fix": {
+        "applicability": "unsafe",
+        "edits": [
+          {
+            "content": "",
+            "end_location": {
+              "column": 1,
+              "row": 13
+            },
+            "location": {
+              "column": 1,
+              "row": 12
+            }
+          },
+          {
+            "content": "from typing import TYPE_CHECKING\n",
+            "end_location": {
+              "column": 1,
+              "row": 13
+            },
+            "location": {
+              "column": 1,
+              "row": 13
+            }
+          },
+          {
+            "content": "\nif TYPE_CHECKING:\n    from models import ErrorMessage, FormattedWeatherDisplay\n",
+            "end_location": {
+              "column": 1,
+              "row": 13
+            },
+            "location": {
+              "column": 1,
+              "row": 13
+            }
+          }
+        ],
+        "message": "Move into type-checking block"
+      },
+      "location": {
+        "column": 20,
+        "row": 12
+      },
+      "message": "Move third-party import `models.ErrorMessage` into a type-checking block",
+      "noqa_row": 12,
+      "url": "https://docs.astral.sh/ruff/rules/typing-only-third-party-import"
+    },
+    {
+      "cell": null,
+      "code": "TC002",
+      "end_location": {
+        "column": 57,
+        "row": 12
+      },
+      "filename": "/Users/palve/Downloads/finaltesting/uc3_a2a_pipeline/out/weather_display.py",
+      "fix": {
+        "applicability": "unsafe",
+        "edits": [
+          {
+            "content": "",
+            "end_location": {
+              "column": 1,
+              "row": 13
+            },
+            "location": {
+              "column": 1,
+              "row": 12
+            }
+          },
+          {
+            "content": "from typing import TYPE_CHECKING\n",
+            "end_location": {
+              "column": 1,
+              "row": 13
+            },
+            "location": {
+              "column": 1,
+              "row": 13
+            }
+          },
+          {
+            "content": "\nif TYPE_CHECKING:\n    from models import ErrorMessage, FormattedWeatherDisplay\n",
+            "end_location": {
+              "column": 1,
+              "row": 13
+            },
+            "location": {
+              "column": 1,
+              "row": 13
+            }
+          }
+        ],
+        "message": "Move into type-checking block"
+      },
+      "location": {
+        "column": 34,
+        "row": 12
+      },
+      "message": "Move third-party import `models.FormattedWeatherDisplay` into a type-checking block",
+      "noqa_row": 12,
+      "url": "https://docs.astral.sh/ruff/rules/typing-only-third-party-import"
+    }
+  ],
+  "validation_passed": false
+}

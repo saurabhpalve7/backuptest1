@@ -1,0 +1,173 @@
+2026-03-12 10:59:11 - coder-orchestrator - INFO - Coder Orchestrator listening at http://localhost:7109/orchestrate-implementation
+2026-03-12 11:33:48 - coder-orchestrator - INFO - Coder Orchestrator listening at http://localhost:7109/orchestrate-implementation
+2026-03-12 11:44:28 - coder-orchestrator - INFO - Coder Orchestrator listening at http://localhost:7109/orchestrate-implementation
+2026-03-12 12:00:25 - coder-orchestrator - INFO - Coder Orchestrator listening at http://localhost:7109/orchestrate-implementation
+2026-03-12 12:06:37 - coder-orchestrator - INFO - === Starting Code Generation Phase ===
+2026-03-12 12:06:37 - coder-orchestrator - INFO - Design path: /Users/palve/Downloads/finaltesting/uc3_a2a_pipeline/out/validated_detailed_design.json
+2026-03-12 12:06:37 - coder-orchestrator - INFO - [Step 1] Calling Code Generation Agent at http://localhost:7104/codegen
+2026-03-12 12:08:37 - coder-orchestrator - INFO - Code generation complete: {'timestamp': '2026-03-12T11:08:37.866607+00:00', 'status': <TaskState.completed: 'completed'>, 'task_id': '5e4e8a93-dc6c-47aa-8642-b86223f3c6b6', 'context_id': '092b2a0b-3709-45f0-850d-52e9d51b3609',
+2026-03-12 12:08:37 - coder-orchestrator - INFO - [Step 2] Calling ORC1 at http://localhost:7111/orc1
+2026-03-12 12:08:37 - coder-orchestrator - WARNING - ORC1 failed (non-blocking): HTTP Error 503: Network communication error fetching agent card from http://localhost:7111/orc1/.well-known/agent-card.json: All connection attempts failed
+Traceback (most recent call last):
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection.py", line 101, in handle_async_request
+    raise exc
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_backends/auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_backends/anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+  File "/Users/palve/.pyenv/versions/3.11.9/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: All connection attempts failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/a2a/client/card_resolver.py", line 80, in get_agent_card
+    response = await self.httpx_client.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1768, in get
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+  File "/Users/palve/.pyenv/versions/3.11.9/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: All connection attempts failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/palve/Downloads/finaltesting/agents/coder_orchestrator.py", line 161, in orchestrate_coder_phase
+    call_orc1 = await a2a_tool_async(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/any_agent/tools/a2a.py", line 64, in a2a_tool_async
+    a2a_agent_card: AgentCard = await (
+                                ^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/a2a/client/card_resolver.py", line 104, in get_agent_card
+    raise A2AClientHTTPError(
+a2a.client.errors.A2AClientHTTPError: HTTP Error 503: Network communication error fetching agent card from http://localhost:7111/orc1/.well-known/agent-card.json: All connection attempts failed
+2026-03-12 12:08:37 - coder-orchestrator - INFO - [Step 3] Calling Code Validation Agent at http://localhost:7110/coder-validate
+2026-03-12 12:08:37 - coder-orchestrator - INFO - Validating 7 Python file(s)
+2026-03-12 12:08:48 - coder-orchestrator - INFO - Code validation complete: {'timestamp': '2026-03-12T11:08:48.089578+00:00', 'status': <TaskState.completed: 'completed'>, 'task_id': 'e1c09c71-ad97-46d0-af17-8e9be1704709', 'context_id': '8d39eed9-ce74-4484-b538-9a1175c02d24',
+2026-03-12 12:08:48 - coder-orchestrator - INFO - === Code Generation Phase Complete ===
+2026-03-12 13:13:04 - coder-orchestrator - INFO - Coder Orchestrator listening at http://localhost:7109/orchestrate-implementation
+2026-03-12 13:22:11 - coder-orchestrator - INFO - === Starting Code Generation Phase ===
+2026-03-12 13:22:11 - coder-orchestrator - INFO - Design path: /Users/palve/Downloads/finaltesting/uc3_a2a_pipeline/out/validated_detailed_design.json
+2026-03-12 13:22:11 - coder-orchestrator - INFO - [Step 1] Calling Code Generation Agent at http://localhost:7104/codegen
+2026-03-12 13:24:37 - coder-orchestrator - INFO - Code generation complete: {'timestamp': '2026-03-12T12:24:37.330135+00:00', 'status': <TaskState.completed: 'completed'>, 'task_id': '66ab504f-1edc-4de2-ba55-f5cc30663e4e', 'context_id': 'c3f8a9a2-2bd8-4c6c-9ad6-e652b463fd56',
+2026-03-12 13:24:37 - coder-orchestrator - INFO - [Step 2] Calling ORC1 at http://localhost:7111/orc1
+2026-03-12 13:24:37 - coder-orchestrator - WARNING - ORC1 failed (non-blocking): HTTP Error 503: Network communication error fetching agent card from http://localhost:7111/orc1/.well-known/agent-card.json: All connection attempts failed
+Traceback (most recent call last):
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection.py", line 101, in handle_async_request
+    raise exc
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_async/connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_backends/auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_backends/anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+  File "/Users/palve/.pyenv/versions/3.11.9/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: All connection attempts failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/a2a/client/card_resolver.py", line 80, in get_agent_card
+    response = await self.httpx_client.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1768, in get
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+  File "/Users/palve/.pyenv/versions/3.11.9/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: All connection attempts failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/palve/Downloads/finaltesting/agents/coder_orchestrator.py", line 161, in orchestrate_coder_phase
+    call_orc1 = await a2a_tool_async(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/any_agent/tools/a2a.py", line 64, in a2a_tool_async
+    a2a_agent_card: AgentCard = await (
+                                ^^^^^^^
+  File "/Users/palve/Downloads/finaltesting/venv/lib/python3.11/site-packages/a2a/client/card_resolver.py", line 104, in get_agent_card
+    raise A2AClientHTTPError(
+a2a.client.errors.A2AClientHTTPError: HTTP Error 503: Network communication error fetching agent card from http://localhost:7111/orc1/.well-known/agent-card.json: All connection attempts failed
+2026-03-12 13:24:37 - coder-orchestrator - INFO - [Step 3] Calling Code Validation Agent at http://localhost:7110/coder-validate
+2026-03-12 13:24:37 - coder-orchestrator - INFO - Validating 9 Python file(s)
+2026-03-12 13:24:51 - coder-orchestrator - INFO - Code validation complete: {'timestamp': '2026-03-12T12:24:51.429653+00:00', 'status': <TaskState.completed: 'completed'>, 'task_id': 'd4cfb25a-84d8-4f10-9ca0-2420b1f85534', 'context_id': '2d63b566-3c9d-4b61-9e53-5a8b27e1f72c',
+2026-03-12 13:24:51 - coder-orchestrator - INFO - === Code Generation Phase Complete ===
